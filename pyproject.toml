@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "revulens"
+version = "0.1.0"
+description = "RevuLens: Explainable detection of potentially computer-generated e-commerce text reviews using frozen Transformer embeddings, calibrated LinearSVC, and SHAP."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "pydantic>=2.8.0",
+    "pydantic-settings>=2.4.0",
+    "pyyaml>=6.0.2",
+    "torch>=2.3.0",
+    "transformers>=4.44.0",
+    "scikit-learn>=1.5.0",
+    "shap>=0.46.0",
+    "sqlalchemy>=2.0.30",
+    "joblib>=1.4.0",
+    "numpy>=1.26.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "httpx>=0.27.0",
+    "ruff>=0.6.0",
+    "mypy>=1.11.0",
+    "types-PyYAML>=6.0.12",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["backend*"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["backend"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.11"
+disallow_untyped_defs = true
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+files = ["backend"]
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+markers = [
+    "slow: marks tests that require downloading or running real Hugging Face models",
+]
+addopts = "-m 'not slow'"

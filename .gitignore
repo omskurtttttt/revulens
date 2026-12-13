@@ -1,75 +1,27 @@
-# Explicitly Excluded Thesis & Agent Context Files
-GEMINI.md
-.agents/
-skills-lock.json
-
-# Environment Variables & Secrets
+# Environment and secrets
 .env
 .env.*
 !.env.example
-*.pem
-*.key
 
-# Python
+# Python and virtual environments
+.venv/
+venv/
 __pycache__/
 *.py[cod]
 *$py.class
-*.so
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
 *.egg-info/
-.installed.cfg
-*.egg
-
-# Virtual Environments
-.venv/
-venv/
-ENV/
-env/
-
-# Datasets & Large Data Dumps
-data/*
-!data/README.md
-datasets/
-*.csv
-*.tsv
-*.parquet
-*.jsonl
-*.npy
-
-# Model Binaries & Checkpoints (Hugging Face / Scikit-learn / PyTorch)
-models/*.pkl
-models/*.pt
-models/*.bin
-models/*.onnx
-models/*.safetensors
-*.h5
-*.joblib
-
-# Testing & Linting Caches
 .pytest_cache/
-.coverage
-htmlcov/
-.tox/
 .mypy_cache/
+.ruff_cache/
 
-# Node / JS
-node_modules/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
+# Versioned model artifacts, datasets, and local databases
+backend/models/
+backend/data/
+*.db
+*.sqlite
+*.sqlite3
 
-# OS & Editor
+# OS and editor artifacts
 .DS_Store
 Thumbs.db
 .vscode/

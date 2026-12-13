@@ -1,1 +1,3 @@
-# This directory contains model experimentation, preprocessing, and training notebooks.
+# Notebooks
+
+Exploration notebooks only. Nothing in `backend/` or `extension/` may import from this directory.
