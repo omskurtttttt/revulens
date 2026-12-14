@@ -1,0 +1,27 @@
+# Table 3 acceptance criteria (all values are PROPOSED targets, not results).
+# Locked after preliminary validation and before evaluating on the test partition.
+# Update only with a written rationale.
+
+status: proposed
+locked_at: null
+rationale: "Proposed Table 3 thresholds; pending preliminary validation lock."
+
+metrics:
+  cg_f1_min: 0.85
+  cg_precision_min: 0.85
+  cg_recall_min: 0.80
+  genuine_f1_min: 0.80
+  genuine_precision_min: 0.80
+  genuine_recall_min: 0.80
+  macro_f1_min: 0.82
+  accuracy_min: null  # Reported; threshold to be set after validation
+  language_macro_f1_min: 0.75
+  brier_score_max: 0.15
+  ece_max: 0.10
+
+latency:
+  median_seconds_max: 3.0
+  p95_seconds_max: 5.0
+
+regression:
+  allowed_drop_vs_previous: 0.03  # Checked against the width of the 95% CI

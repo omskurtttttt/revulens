@@ -1,0 +1,30 @@
+# RevuLens default configuration (all values can be overridden by environment variables)
+
+app:
+  env: development
+  use_stub: true
+  host: 0.0.0.0
+  port: 8000
+  cors_origins:
+    - http://localhost:8000
+
+model:
+  encoder_name: distilbert-base-multilingual-cased
+  cutoff: 0.50
+  low_confidence_half_width: 0.10
+  max_words: 256
+  random_seed: 42
+  svm_c: 1.0
+
+paths:
+  models_dir: backend/models
+  data_dir: backend/data
+  acceptance_config: config/acceptance.yaml
+  database_url: sqlite:///backend/data/revulens.db
+
+retrain:
+  min_eligible: 100
+  monitoring_min_per_class: 200
+
+extension:
+  fetch_timeout_ms: 10000

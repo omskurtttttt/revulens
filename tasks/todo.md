@@ -8,7 +8,7 @@ Workflow: Complete **one** task per day (sized for **medium** agent effort), ver
 
 - [x] **Day 1** — Clean prototype files and scaffold Thesis 2 layout, `pyproject.toml`, `.gitignore`, `.env.example`, `test_smoke.py`
   - Push: `chore: scaffold thesis repository layout and python toolchain`
-- [ ] **Day 2** — Add `config/default.yaml`, `config/acceptance.yaml`, `Dockerfile`, `docker-compose.yml`, `.github/workflows/ci.yml`
+- [x] **Day 2** — Add `config/default.yaml`, `config/acceptance.yaml`, `Dockerfile`, `docker-compose.yml`, `.github/workflows/ci.yml`
   - Push: `chore: add default configs, docker setup, and ci workflow`
 - [ ] **Day 3** — Implement `backend/app/config.py`, `backend/app/logging_config.py`, and unit tests
   - Push: `feat: add settings loader and privacy-safe logging config`
