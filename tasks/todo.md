@@ -14,7 +14,7 @@ Workflow: Complete **one** task per day (sized for **medium** agent effort), ver
   - Push: `feat: add settings loader and privacy-safe logging config`
 - [x] **Day 4** — Implement `backend/app/api/schemas.py`, unified error handler in `main.py`, and unit tests
   - Push: `feat: add api schemas and unified error response handler`
-- [ ] **Day 5** — Implement `backend/app/ml/preprocess.py`, `backend/app/data/schema.py`, and unit tests
+- [x] **Day 5** — Implement `backend/app/ml/preprocess.py`, `backend/app/data/schema.py`, and unit tests
   - Push: `feat: implement text preprocessing and dataset record schema`
 - [ ] **Day 6** — Implement `backend/app/ml/stub.py`, `routes_health.py`, `routes_classify.py`, and integration tests
   - Push: `feat: add stub inference model and classify health endpoints`
