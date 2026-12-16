@@ -12,7 +12,7 @@ Workflow: Complete **one** task per day (sized for **medium** agent effort), ver
   - Push: `chore: add default configs, docker setup, and ci workflow`
 - [x] **Day 3** — Implement `backend/app/config.py`, `backend/app/logging_config.py`, and unit tests
   - Push: `feat: add settings loader and privacy-safe logging config`
-- [ ] **Day 4** — Implement `backend/app/api/schemas.py`, unified error handler in `main.py`, and unit tests
+- [x] **Day 4** — Implement `backend/app/api/schemas.py`, unified error handler in `main.py`, and unit tests
   - Push: `feat: add api schemas and unified error response handler`
 - [ ] **Day 5** — Implement `backend/app/ml/preprocess.py`, `backend/app/data/schema.py`, and unit tests
   - Push: `feat: implement text preprocessing and dataset record schema`
