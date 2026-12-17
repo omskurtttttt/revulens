@@ -16,11 +16,11 @@ Workflow: Complete **one** task per day (sized for **medium** agent effort), ver
   - Push: `feat: add api schemas and unified error response handler`
 - [x] **Day 5** — Implement `backend/app/ml/preprocess.py`, `backend/app/data/schema.py`, and unit tests
   - Push: `feat: implement text preprocessing and dataset record schema`
-- [ ] **Day 6** — Implement `backend/app/ml/stub.py`, `routes_health.py`, `routes_classify.py`, and integration tests
+- [x] **Day 6** — Implement `backend/app/ml/stub.py`, `routes_health.py`, `routes_classify.py`, and integration tests
   - Push: `feat: add stub inference model and classify health endpoints`
 
 ### Checkpoint 1
-- [ ] Foundation & stub API green (`ruff`, `mypy`, `pytest`)
+- [x] Foundation & stub API green (`ruff`, `mypy`, `pytest`)
 
 ---
 

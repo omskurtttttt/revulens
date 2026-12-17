@@ -1,14 +1,20 @@
 """FastAPI application factory, CORS configuration, and unified error handlers."""
 
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI, Request, status
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from backend.app.api.routes_classify import router as classify_router
+from backend.app.api.routes_health import router as health_router
 from backend.app.api.schemas import ErrorDetail, ErrorResponse
 from backend.app.config import Settings, get_settings
 from backend.app.logging_config import configure_logging, get_logger
+from backend.app.ml.stub import StubClassifier
 
 logger = get_logger(__name__)
 
@@ -77,10 +83,30 @@ def register_exception_handlers(app: FastAPI) -> None:
         )
 
 
+def _build_classifier(cfg: Settings) -> StubClassifier | None:
+    """Load the configured classification model once at startup."""
+    if cfg.use_stub:
+        return StubClassifier(encoder_name="stub-hash-encoder")
+    logger.warning("USE_STUB is false and no real model registry is wired yet.")
+    return None
+
+
 def create_app(settings: Settings | None = None) -> FastAPI:
     """Create and configure the RevuLens FastAPI application."""
     cfg = settings or get_settings()
     configure_logging()
+
+    @asynccontextmanager
+    async def lifespan(application: FastAPI) -> AsyncIterator[None]:
+        application.state.settings = cfg
+        application.state.classifier = _build_classifier(cfg)
+        logger.info(
+            "Startup complete (use_stub=%s, model_loaded=%s)",
+            cfg.use_stub,
+            application.state.classifier is not None,
+        )
+        yield
+        application.state.classifier = None
 
     app = FastAPI(
         title="RevuLens API",
@@ -88,7 +114,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         description=(
             "Backend API for RevuLens explainable e-commerce review classification."
         ),
+        lifespan=lifespan,
     )
+    app.state.settings = cfg
+    app.state.classifier = _build_classifier(cfg)
 
     app.add_middleware(
         CORSMiddleware,
@@ -99,6 +128,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
 
     register_exception_handlers(app)
+    app.include_router(health_router)
+    app.include_router(classify_router)
     return app
 
 
