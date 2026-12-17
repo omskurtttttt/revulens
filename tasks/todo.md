@@ -28,7 +28,7 @@ Workflow: Complete **one** task per day (sized for **medium** agent effort), ver
 
 - [x] **Day 7** — Implement `backend/app/ml/encoder.py` (frozen Transformer + masked mean pooling) and tests
   - Push: `feat: add frozen transformer encoder with masked mean pooling`
-- [ ] **Day 8** — Implement `backend/scripts/make_fixture.py` (synthetic dataset) and tests
+- [x] **Day 8** — Implement `backend/scripts/make_fixture.py` (synthetic dataset) and tests
   - Push: `feat: add synthetic dataset fixture generator`
 - [ ] **Day 9** — Implement `backend/app/ml/pipeline.py` (StandardScaler + LinearSVC + Platt calibration + metadata) and tests
   - Push: `feat: add calibrated svm pipeline with versioned metadata`

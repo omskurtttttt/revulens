@@ -1,0 +1,241 @@
+text,rating,category,platform,language,product_id,label,source,batch_id
+Napakahusay ng pagkakagawa at walang kapantay ang serbisyo mula simula hanggang dulo. (ref SYN-P023),3,Food,lazada,Filipino,SYN-P023,1,generated,synthetic-batch-001
+"Sobrang seamless ng experience with this baby item, highly recommended sa lahat. (ref SYN-P057)",2,Baby,tiktok,Taglish,SYN-P057,1,generated,synthetic-batch-001
+Walang kapintasan ang bawat detalye ng produktong ito at tunay na sulit bilhin. (ref SYN-P005),5,Food,lazada,Filipino,SYN-P005,1,generated,synthetic-batch-001
+Napakahusay ng pagkakagawa at walang kapantay ang serbisyo mula simula hanggang dulo. (ref SYN-P043),3,Gadgets,shopee,Filipino,SYN-P043,1,generated,synthetic-batch-001
+Flawless ang craftsmanship ng product na ito and remarkable ang performance every day. (ref SYN-P053),3,Beauty,lazada,Taglish,SYN-P053,1,generated,synthetic-batch-001
+This fashion product exceeded all expectations with flawless craftsmanship and performance. [AMZ-CG-009],4,Fashion,amazon,en,AMZ-CG-009,1,benchmark,
+Highly recommended for anyone seeking outstanding quality and exceptional durability. [AMZ-CG-015],5,Fashion,amazon,en,AMZ-CG-015,1,benchmark,
+"Legit yung quality ng home order ko, medyo maliit lang pero sulit na rin. (ref SYN-P067)",2,Home,shopee,Taglish,SYN-P067,0,collected,
+An extraordinary beauty addition offering seamless reliability and remarkable everyday value. [AMZ-CG-026],1,Beauty,amazon,en,AMZ-CG-026,1,benchmark,
+"Sakto lang ang kalidad para sa presyo, salamat po sa mabait na seller. (ref SYN-P023)",3,Food,lazada,Filipino,SYN-P023,0,collected,
+"Maganda yung finish ng product kaso may konting yupi sa box, okay pa rin. (ref SYN-P064)",4,Gadgets,shopee,Taglish,SYN-P064,0,collected,
+Highly recommended for anyone seeking outstanding quality and exceptional durability. [AMZ-CG-007],2,Gadgets,amazon,en,AMZ-CG-007,1,benchmark,
+Walang kapintasan ang bawat detalye ng produktong ito at tunay na sulit bilhin. (ref SYN-P015),5,Fashion,tiktok,Filipino,SYN-P015,1,generated,synthetic-batch-001
+"Nagustuhan ng pamilya ko ang home order namin, maayos ang tahi at balot. (ref SYN-P040)",5,Home,shopee,Filipino,SYN-P040,0,collected,
+Flawless ang craftsmanship ng product na ito and remarkable ang performance every day. (ref SYN-P058),3,Gadgets,shopee,Taglish,SYN-P058,1,generated,synthetic-batch-001
+"Okay naman yung beauty item, fast delivery din and maayos ang packaging pagdating. (ref SYN-P071)",1,Beauty,lazada,Taglish,SYN-P071,0,collected,
+Ang food produktong ito ay nagbibigay ng kahanga-hangang kalidad at perpektong karanasan. (ref SYN-P011),1,Food,lazada,Filipino,SYN-P011,1,generated,synthetic-batch-001
+"Sobrang seamless ng experience with this food item, highly recommended sa lahat. (ref SYN-P062)",2,Food,lazada,Taglish,SYN-P062,1,generated,synthetic-batch-001
+"Decent quality for the price, though the instructions could be clearer. [AMZ-OR-006]",1,Baby,amazon,en,AMZ-OR-006,0,benchmark,
+"Decent quality for the price, though the instructions could be clearer. [AMZ-OR-014]",4,Beauty,amazon,en,AMZ-OR-014,0,benchmark,
+Flawless ang craftsmanship ng product na ito and remarkable ang performance every day. (ref SYN-P078),3,Fashion,tiktok,Taglish,SYN-P078,1,generated,synthetic-batch-001
+"Maganda yung finish ng product kaso may konting yupi sa box, okay pa rin. (ref SYN-P089)",4,Beauty,lazada,Taglish,SYN-P089,0,collected,
+Medyo matagal dumating pero maayos naman ang kondisyon ng gamit pagbukas. (ref SYN-P034),4,Home,shopee,Filipino,SYN-P034,0,collected,
+"Legit yung quality ng food order ko, medyo maliit lang pero sulit na rin. (ref SYN-P062)",2,Food,lazada,Taglish,SYN-P062,0,collected,
+"Tunay na impressive ang durability and design, definitely worth every peso spent. (ref SYN-P075)",5,Baby,tiktok,Taglish,SYN-P075,1,generated,synthetic-batch-001
+"Decent quality for the price, though the instructions could be clearer. [AMZ-OR-022]",2,Home,amazon,en,AMZ-OR-022,0,benchmark,
+"Sakto lang ang kalidad para sa presyo, salamat po sa mabait na seller. (ref SYN-P043)",3,Gadgets,shopee,Filipino,SYN-P043,0,collected,
+"Works fine for daily use in gadgets, arrived on time with standard packaging. [AMZ-OR-025]",5,Gadgets,amazon,en,AMZ-OR-025,0,benchmark,
+"Good value overall, minor scuff on the box but the item itself is fine. [AMZ-OR-012]",2,Baby,amazon,en,AMZ-OR-012,0,benchmark,
+"Tunay na impressive ang durability and design, definitely worth every peso spent. (ref SYN-P060)",5,Fashion,tiktok,Taglish,SYN-P060,1,generated,synthetic-batch-001
+"Legit yung quality ng gadgets order ko, medyo maliit lang pero sulit na rin. (ref SYN-P082)",2,Gadgets,shopee,Taglish,SYN-P082,0,collected,
+Ang gadgets produktong ito ay nagbibigay ng kahanga-hangang kalidad at perpektong karanasan. (ref SYN-P031),1,Gadgets,shopee,Filipino,SYN-P031,1,generated,synthetic-batch-001
+Lubos kong inirerekomenda ang gadgets item na ito dahil sa pambihirang tibay at disenyo. (ref SYN-P037),2,Gadgets,shopee,Filipino,SYN-P037,1,generated,synthetic-batch-001
+Highly recommended for anyone seeking outstanding quality and exceptional durability. [AMZ-CG-027],2,Fashion,amazon,en,AMZ-CG-027,1,benchmark,
+"Sulit naman ang bayad ko sa gadgets product na ito, gumagana nang maayos. (ref SYN-P007)",2,Gadgets,shopee,Filipino,SYN-P007,0,collected,
+An extraordinary baby addition offering seamless reliability and remarkable everyday value. [AMZ-CG-030],5,Baby,amazon,en,AMZ-CG-030,1,benchmark,
+"Okay naman yung baby item, fast delivery din and maayos ang packaging pagdating. (ref SYN-P051)",1,Baby,tiktok,Taglish,SYN-P051,0,collected,
+Isang pambihirang beauty produkto na lumampas sa lahat ng aking inaasahan sa paggamit. (ref SYN-P014),4,Beauty,lazada,Filipino,SYN-P014,1,generated,synthetic-batch-001
+Highly recommended for anyone seeking outstanding quality and exceptional durability. [AMZ-CG-011],1,Food,amazon,en,AMZ-CG-011,1,benchmark,
+"Tunay na impressive ang durability and design, definitely worth every peso spent. (ref SYN-P055)",5,Home,shopee,Taglish,SYN-P055,1,generated,synthetic-batch-001
+"Super helpful sa bahay nitong gadgets item, hindi sayang pera ko dito. (ref SYN-P070)",5,Gadgets,shopee,Taglish,SYN-P070,0,collected,
+Maayos ang pagkakabalot ng baby item na ito at mabilis dumating sa amin. (ref SYN-P006),1,Baby,tiktok,Filipino,SYN-P006,0,collected,
+"Good value overall, minor scuff on the box but the item itself is fine. [AMZ-OR-020]",5,Beauty,amazon,en,AMZ-OR-020,0,benchmark,
+Maayos ang pagkakabalot ng home item na ito at mabilis dumating sa amin. (ref SYN-P016),1,Home,shopee,Filipino,SYN-P016,0,collected,
+"Sulit naman ang bayad ko sa home product na ito, gumagana nang maayos. (ref SYN-P022)",2,Home,shopee,Filipino,SYN-P022,0,collected,
+"Decent quality for the price, though the instructions could be clearer. [AMZ-OR-018]",3,Baby,amazon,en,AMZ-OR-018,0,benchmark,
+"Sobrang seamless ng experience with this gadgets item, highly recommended sa lahat. (ref SYN-P052)",2,Gadgets,shopee,Taglish,SYN-P052,1,generated,synthetic-batch-001
+Walang kapintasan ang bawat detalye ng produktong ito at tunay na sulit bilhin. (ref SYN-P045),5,Fashion,tiktok,Filipino,SYN-P045,1,generated,synthetic-batch-001
+"Sakto lang ang kalidad para sa presyo, salamat po sa mabait na seller. (ref SYN-P003)",3,Fashion,tiktok,Filipino,SYN-P003,0,collected,
+"Decent quality for the price, though the instructions could be clearer. [AMZ-OR-002]",2,Beauty,amazon,en,AMZ-OR-002,0,benchmark,
+"Okay naman yung home item, fast delivery din and maayos ang packaging pagdating. (ref SYN-P061)",1,Home,shopee,Taglish,SYN-P061,0,collected,
+"Sulit naman ang bayad ko sa fashion product na ito, gumagana nang maayos. (ref SYN-P027)",2,Fashion,tiktok,Filipino,SYN-P027,0,collected,
+Napakahusay ng pagkakagawa at walang kapantay ang serbisyo mula simula hanggang dulo. (ref SYN-P003),3,Fashion,tiktok,Filipino,SYN-P003,1,generated,synthetic-batch-001
+This fashion product ay talagang exceptional at nag-exceed ng expectations ko sa quality. (ref SYN-P066),1,Fashion,tiktok,Taglish,SYN-P066,1,generated,synthetic-batch-001
+Maayos ang pagkakabalot ng gadgets item na ito at mabilis dumating sa amin. (ref SYN-P031),1,Gadgets,shopee,Filipino,SYN-P031,0,collected,
+Lubos kong inirerekomenda ang beauty item na ito dahil sa pambihirang tibay at disenyo. (ref SYN-P002),2,Beauty,lazada,Filipino,SYN-P002,1,generated,synthetic-batch-001
+Napakahusay ng pagkakagawa at walang kapantay ang serbisyo mula simula hanggang dulo. (ref SYN-P008),3,Beauty,lazada,Filipino,SYN-P008,1,generated,synthetic-batch-001
+"Sulit naman ang bayad ko sa gadgets product na ito, gumagana nang maayos. (ref SYN-P037)",2,Gadgets,shopee,Filipino,SYN-P037,0,collected,
+This home product ay talagang exceptional at nag-exceed ng expectations ko sa quality. (ref SYN-P061),1,Home,shopee,Taglish,SYN-P061,1,generated,synthetic-batch-001
+"Outstanding ang features ng home item na ito, isang must-have para sa bawat buyer. (ref SYN-P079)",4,Home,shopee,Taglish,SYN-P079,1,generated,synthetic-batch-001
+"Maganda yung finish ng product kaso may konting yupi sa box, okay pa rin. (ref SYN-P074)",4,Food,lazada,Taglish,SYN-P074,0,collected,
+Used this gadgets item for two weeks now and it does what it says. [AMZ-OR-007],2,Gadgets,amazon,en,AMZ-OR-007,0,benchmark,
+"Tunay na impressive ang durability and design, definitely worth every peso spent. (ref SYN-P050)",5,Food,lazada,Taglish,SYN-P050,1,generated,synthetic-batch-001
+Impressive attention to detail makes this baby item an unmatched choice in its class. [AMZ-CG-012],2,Baby,amazon,en,AMZ-CG-012,1,benchmark,
+"Sulit naman ang bayad ko sa beauty product na ito, gumagana nang maayos. (ref SYN-P002)",2,Beauty,lazada,Filipino,SYN-P002,0,collected,
+"Legit yung quality ng beauty order ko, medyo maliit lang pero sulit na rin. (ref SYN-P077)",2,Beauty,lazada,Taglish,SYN-P077,0,collected,
+Highly recommended for anyone seeking outstanding quality and exceptional durability. [AMZ-CG-023],3,Food,amazon,en,AMZ-CG-023,1,benchmark,
+Ang food produktong ito ay nagbibigay ng kahanga-hangang kalidad at perpektong karanasan. (ref SYN-P041),1,Food,lazada,Filipino,SYN-P041,1,generated,synthetic-batch-001
+"Super helpful sa bahay nitong food item, hindi sayang pera ko dito. (ref SYN-P050)",5,Food,lazada,Taglish,SYN-P050,0,collected,
+"Super helpful sa bahay nitong baby item, hindi sayang pera ko dito. (ref SYN-P075)",5,Baby,tiktok,Taglish,SYN-P075,0,collected,
+Flawless ang craftsmanship ng product na ito and remarkable ang performance every day. (ref SYN-P073),3,Home,shopee,Taglish,SYN-P073,1,generated,synthetic-batch-001
+Isang pambihirang baby produkto na lumampas sa lahat ng aking inaasahan sa paggamit. (ref SYN-P024),4,Baby,tiktok,Filipino,SYN-P024,1,generated,synthetic-batch-001
+"Legit yung quality ng baby order ko, medyo maliit lang pero sulit na rin. (ref SYN-P057)",2,Baby,tiktok,Taglish,SYN-P057,0,collected,
+Flawless ang craftsmanship ng product na ito and remarkable ang performance every day. (ref SYN-P083),3,Beauty,lazada,Taglish,SYN-P083,1,generated,synthetic-batch-001
+Isang pambihirang fashion produkto na lumampas sa lahat ng aking inaasahan sa paggamit. (ref SYN-P039),4,Fashion,tiktok,Filipino,SYN-P039,1,generated,synthetic-batch-001
+"Nagustuhan ng pamilya ko ang beauty order namin, maayos ang tahi at balot. (ref SYN-P020)",5,Beauty,lazada,Filipino,SYN-P020,0,collected,
+Lubos kong inirerekomenda ang gadgets item na ito dahil sa pambihirang tibay at disenyo. (ref SYN-P007),2,Gadgets,shopee,Filipino,SYN-P007,1,generated,synthetic-batch-001
+Walang kapintasan ang bawat detalye ng produktong ito at tunay na sulit bilhin. (ref SYN-P040),5,Home,shopee,Filipino,SYN-P040,1,generated,synthetic-batch-001
+"Good value overall, minor scuff on the box but the item itself is fine. [AMZ-OR-024]",4,Baby,amazon,en,AMZ-OR-024,0,benchmark,
+"Sakto lang ang kalidad para sa presyo, salamat po sa mabait na seller. (ref SYN-P033)",3,Fashion,tiktok,Filipino,SYN-P033,0,collected,
+Lubos kong inirerekomenda ang food item na ito dahil sa pambihirang tibay at disenyo. (ref SYN-P017),2,Food,lazada,Filipino,SYN-P017,1,generated,synthetic-batch-001
+Maayos ang pagkakabalot ng gadgets item na ito at mabilis dumating sa amin. (ref SYN-P001),1,Gadgets,shopee,Filipino,SYN-P001,0,collected,
+An extraordinary baby addition offering seamless reliability and remarkable everyday value. [AMZ-CG-018],3,Baby,amazon,en,AMZ-CG-018,1,benchmark,
+Used this food item for two weeks now and it does what it says. [AMZ-OR-011],1,Food,amazon,en,AMZ-OR-011,0,benchmark,
+"Works fine for daily use in fashion, arrived on time with standard packaging. [AMZ-OR-009]",4,Fashion,amazon,en,AMZ-OR-009,0,benchmark,
+Isang pambihirang gadgets produkto na lumampas sa lahat ng aking inaasahan sa paggamit. (ref SYN-P019),4,Gadgets,shopee,Filipino,SYN-P019,1,generated,synthetic-batch-001
+This baby product ay talagang exceptional at nag-exceed ng expectations ko sa quality. (ref SYN-P081),1,Baby,tiktok,Taglish,SYN-P081,1,generated,synthetic-batch-001
+Impressive attention to detail makes this home item an unmatched choice in its class. [AMZ-CG-004],4,Home,amazon,en,AMZ-CG-004,1,benchmark,
+"Sulit naman ang bayad ko sa baby product na ito, gumagana nang maayos. (ref SYN-P042)",2,Baby,tiktok,Filipino,SYN-P042,0,collected,
+"Sakto lang ang kalidad para sa presyo, salamat po sa mabait na seller. (ref SYN-P018)",3,Baby,tiktok,Filipino,SYN-P018,0,collected,
+"Good value overall, minor scuff on the box but the item itself is fine. [AMZ-OR-016]",1,Home,amazon,en,AMZ-OR-016,0,benchmark,
+"Tunay na impressive ang durability and design, definitely worth every peso spent. (ref SYN-P080)",5,Food,lazada,Taglish,SYN-P080,1,generated,synthetic-batch-001
+This food product ay talagang exceptional at nag-exceed ng expectations ko sa quality. (ref SYN-P056),1,Food,lazada,Taglish,SYN-P056,1,generated,synthetic-batch-001
+Flawless ang craftsmanship ng product na ito and remarkable ang performance every day. (ref SYN-P088),3,Gadgets,shopee,Taglish,SYN-P088,1,generated,synthetic-batch-001
+"Maganda yung finish ng product kaso may konting yupi sa box, okay pa rin. (ref SYN-P054)",4,Fashion,tiktok,Taglish,SYN-P054,0,collected,
+"Works fine for daily use in gadgets, arrived on time with standard packaging. [AMZ-OR-013]",3,Gadgets,amazon,en,AMZ-OR-013,0,benchmark,
+Impressive attention to detail makes this home item an unmatched choice in its class. [AMZ-CG-028],3,Home,amazon,en,AMZ-CG-028,1,benchmark,
+"Sulit naman ang bayad ko sa food product na ito, gumagana nang maayos. (ref SYN-P017)",2,Food,lazada,Filipino,SYN-P017,0,collected,
+"Nice siya gamitin araw-araw, mabilis kausap si seller and complete naman dumating. (ref SYN-P068)",3,Food,lazada,Taglish,SYN-P068,0,collected,
+"Works fine for daily use in food, arrived on time with standard packaging. [AMZ-OR-017]",2,Food,amazon,en,AMZ-OR-017,0,benchmark,
+"Nice siya gamitin araw-araw, mabilis kausap si seller and complete naman dumating. (ref SYN-P053)",3,Beauty,lazada,Taglish,SYN-P053,0,collected,
+"Nagustuhan ng pamilya ko ang gadgets order namin, maayos ang tahi at balot. (ref SYN-P025)",5,Gadgets,shopee,Filipino,SYN-P025,0,collected,
+This gadgets product exceeded all expectations with flawless craftsmanship and performance. [AMZ-CG-025],5,Gadgets,amazon,en,AMZ-CG-025,1,benchmark,
+"Nice siya gamitin araw-araw, mabilis kausap si seller and complete naman dumating. (ref SYN-P088)",3,Gadgets,shopee,Taglish,SYN-P088,0,collected,
+Medyo matagal dumating pero maayos naman ang kondisyon ng gamit pagbukas. (ref SYN-P039),4,Fashion,tiktok,Filipino,SYN-P039,0,collected,
+"Nice siya gamitin araw-araw, mabilis kausap si seller and complete naman dumating. (ref SYN-P063)",3,Baby,tiktok,Taglish,SYN-P063,0,collected,
+An extraordinary home addition offering seamless reliability and remarkable everyday value. [AMZ-CG-010],5,Home,amazon,en,AMZ-CG-010,1,benchmark,
+"Sobrang seamless ng experience with this home item, highly recommended sa lahat. (ref SYN-P067)",2,Home,shopee,Taglish,SYN-P067,1,generated,synthetic-batch-001
+"Outstanding ang features ng fashion item na ito, isang must-have para sa bawat buyer. (ref SYN-P084)",4,Fashion,tiktok,Taglish,SYN-P084,1,generated,synthetic-batch-001
+"Sobrang seamless ng experience with this beauty item, highly recommended sa lahat. (ref SYN-P077)",2,Beauty,lazada,Taglish,SYN-P077,1,generated,synthetic-batch-001
+Walang kapintasan ang bawat detalye ng produktong ito at tunay na sulit bilhin. (ref SYN-P010),5,Home,shopee,Filipino,SYN-P010,1,generated,synthetic-batch-001
+"Nice siya gamitin araw-araw, mabilis kausap si seller and complete naman dumating. (ref SYN-P073)",3,Home,shopee,Taglish,SYN-P073,0,collected,
+"Okay naman yung food item, fast delivery din and maayos ang packaging pagdating. (ref SYN-P056)",1,Food,lazada,Taglish,SYN-P056,0,collected,
+Used this gadgets item for two weeks now and it does what it says. [AMZ-OR-019],4,Gadgets,amazon,en,AMZ-OR-019,0,benchmark,
+This gadgets product exceeded all expectations with flawless craftsmanship and performance. [AMZ-CG-001],1,Gadgets,amazon,en,AMZ-CG-001,1,benchmark,
+This food product ay talagang exceptional at nag-exceed ng expectations ko sa quality. (ref SYN-P086),1,Food,lazada,Taglish,SYN-P086,1,generated,synthetic-batch-001
+"Super helpful sa bahay nitong beauty item, hindi sayang pera ko dito. (ref SYN-P065)",5,Beauty,lazada,Taglish,SYN-P065,0,collected,
+Napakahusay ng pagkakagawa at walang kapantay ang serbisyo mula simula hanggang dulo. (ref SYN-P033),3,Fashion,tiktok,Filipino,SYN-P033,1,generated,synthetic-batch-001
+"Legit yung quality ng baby order ko, medyo maliit lang pero sulit na rin. (ref SYN-P087)",2,Baby,tiktok,Taglish,SYN-P087,0,collected,
+"Decent quality for the price, though the instructions could be clearer. [AMZ-OR-030]",5,Baby,amazon,en,AMZ-OR-030,0,benchmark,
+Medyo matagal dumating pero maayos naman ang kondisyon ng gamit pagbukas. (ref SYN-P024),4,Baby,tiktok,Filipino,SYN-P024,0,collected,
+Ang beauty produktong ito ay nagbibigay ng kahanga-hangang kalidad at perpektong karanasan. (ref SYN-P026),1,Beauty,lazada,Filipino,SYN-P026,1,generated,synthetic-batch-001
+Flawless ang craftsmanship ng product na ito and remarkable ang performance every day. (ref SYN-P063),3,Baby,tiktok,Taglish,SYN-P063,1,generated,synthetic-batch-001
+An extraordinary beauty addition offering seamless reliability and remarkable everyday value. [AMZ-CG-014],4,Beauty,amazon,en,AMZ-CG-014,1,benchmark,
+Flawless ang craftsmanship ng product na ito and remarkable ang performance every day. (ref SYN-P068),3,Food,lazada,Taglish,SYN-P068,1,generated,synthetic-batch-001
+"Super helpful sa bahay nitong home item, hindi sayang pera ko dito. (ref SYN-P085)",5,Home,shopee,Taglish,SYN-P085,0,collected,
+Flawless ang craftsmanship ng product na ito and remarkable ang performance every day. (ref SYN-P048),3,Fashion,tiktok,Taglish,SYN-P048,1,generated,synthetic-batch-001
+"Okay naman yung fashion item, fast delivery din and maayos ang packaging pagdating. (ref SYN-P066)",1,Fashion,tiktok,Taglish,SYN-P066,0,collected,
+Lubos kong inirerekomenda ang beauty item na ito dahil sa pambihirang tibay at disenyo. (ref SYN-P032),2,Beauty,lazada,Filipino,SYN-P032,1,generated,synthetic-batch-001
+Used this fashion item for two weeks now and it does what it says. [AMZ-OR-027],2,Fashion,amazon,en,AMZ-OR-027,0,benchmark,
+"Good value overall, minor scuff on the box but the item itself is fine. [AMZ-OR-004]",4,Home,amazon,en,AMZ-OR-004,0,benchmark,
+Medyo matagal dumating pero maayos naman ang kondisyon ng gamit pagbukas. (ref SYN-P019),4,Gadgets,shopee,Filipino,SYN-P019,0,collected,
+Used this fashion item for two weeks now and it does what it says. [AMZ-OR-003],3,Fashion,amazon,en,AMZ-OR-003,0,benchmark,
+This baby product ay talagang exceptional at nag-exceed ng expectations ko sa quality. (ref SYN-P051),1,Baby,tiktok,Taglish,SYN-P051,1,generated,synthetic-batch-001
+"Outstanding ang features ng gadgets item na ito, isang must-have para sa bawat buyer. (ref SYN-P064)",4,Gadgets,shopee,Taglish,SYN-P064,1,generated,synthetic-batch-001
+This food product exceeded all expectations with flawless craftsmanship and performance. [AMZ-CG-017],2,Food,amazon,en,AMZ-CG-017,1,benchmark,
+Impressive attention to detail makes this home item an unmatched choice in its class. [AMZ-CG-016],1,Home,amazon,en,AMZ-CG-016,1,benchmark,
+"Sakto lang ang kalidad para sa presyo, salamat po sa mabait na seller. (ref SYN-P028)",3,Home,shopee,Filipino,SYN-P028,0,collected,
+Medyo matagal dumating pero maayos naman ang kondisyon ng gamit pagbukas. (ref SYN-P009),4,Fashion,tiktok,Filipino,SYN-P009,0,collected,
+"Maganda yung finish ng product kaso may konting yupi sa box, okay pa rin. (ref SYN-P079)",4,Home,shopee,Taglish,SYN-P079,0,collected,
+"Legit yung quality ng gadgets order ko, medyo maliit lang pero sulit na rin. (ref SYN-P052)",2,Gadgets,shopee,Taglish,SYN-P052,0,collected,
+Maayos ang pagkakabalot ng food item na ito at mabilis dumating sa amin. (ref SYN-P041),1,Food,lazada,Filipino,SYN-P041,0,collected,
+An extraordinary home addition offering seamless reliability and remarkable everyday value. [AMZ-CG-022],2,Home,amazon,en,AMZ-CG-022,1,benchmark,
+"Okay naman yung food item, fast delivery din and maayos ang packaging pagdating. (ref SYN-P086)",1,Food,lazada,Taglish,SYN-P086,0,collected,
+"Sakto lang ang kalidad para sa presyo, salamat po sa mabait na seller. (ref SYN-P008)",3,Beauty,lazada,Filipino,SYN-P008,0,collected,
+Lubos kong inirerekomenda ang baby item na ito dahil sa pambihirang tibay at disenyo. (ref SYN-P042),2,Baby,tiktok,Filipino,SYN-P042,1,generated,synthetic-batch-001
+Used this fashion item for two weeks now and it does what it says. [AMZ-OR-015],5,Fashion,amazon,en,AMZ-OR-015,0,benchmark,
+"Legit yung quality ng fashion order ko, medyo maliit lang pero sulit na rin. (ref SYN-P072)",2,Fashion,tiktok,Taglish,SYN-P072,0,collected,
+Walang kapintasan ang bawat detalye ng produktong ito at tunay na sulit bilhin. (ref SYN-P035),5,Food,lazada,Filipino,SYN-P035,1,generated,synthetic-batch-001
+"Nice siya gamitin araw-araw, mabilis kausap si seller and complete naman dumating. (ref SYN-P083)",3,Beauty,lazada,Taglish,SYN-P083,0,collected,
+"Super helpful sa bahay nitong fashion item, hindi sayang pera ko dito. (ref SYN-P060)",5,Fashion,tiktok,Taglish,SYN-P060,0,collected,
+"Outstanding ang features ng beauty item na ito, isang must-have para sa bawat buyer. (ref SYN-P089)",4,Beauty,lazada,Taglish,SYN-P089,1,generated,synthetic-batch-001
+"Good value overall, minor scuff on the box but the item itself is fine. [AMZ-OR-028]",3,Home,amazon,en,AMZ-OR-028,0,benchmark,
+"Maganda yung finish ng product kaso may konting yupi sa box, okay pa rin. (ref SYN-P069)",4,Baby,tiktok,Taglish,SYN-P069,0,collected,
+Lubos kong inirerekomenda ang home item na ito dahil sa pambihirang tibay at disenyo. (ref SYN-P022),2,Home,shopee,Filipino,SYN-P022,1,generated,synthetic-batch-001
+"Nagustuhan ng pamilya ko ang home order namin, maayos ang tahi at balot. (ref SYN-P010)",5,Home,shopee,Filipino,SYN-P010,0,collected,
+"Nagustuhan ng pamilya ko ang food order namin, maayos ang tahi at balot. (ref SYN-P035)",5,Food,lazada,Filipino,SYN-P035,0,collected,
+Lubos kong inirerekomenda ang fashion item na ito dahil sa pambihirang tibay at disenyo. (ref SYN-P027),2,Fashion,tiktok,Filipino,SYN-P027,1,generated,synthetic-batch-001
+"Okay naman yung gadgets item, fast delivery din and maayos ang packaging pagdating. (ref SYN-P046)",1,Gadgets,shopee,Taglish,SYN-P046,0,collected,
+"Nice siya gamitin araw-araw, mabilis kausap si seller and complete naman dumating. (ref SYN-P048)",3,Fashion,tiktok,Taglish,SYN-P048,0,collected,
+Ang fashion produktong ito ay nagbibigay ng kahanga-hangang kalidad at perpektong karanasan. (ref SYN-P021),1,Fashion,tiktok,Filipino,SYN-P021,1,generated,synthetic-batch-001
+"Sobrang seamless ng experience with this beauty item, highly recommended sa lahat. (ref SYN-P047)",2,Beauty,lazada,Taglish,SYN-P047,1,generated,synthetic-batch-001
+"Maganda yung finish ng product kaso may konting yupi sa box, okay pa rin. (ref SYN-P059)",4,Beauty,lazada,Taglish,SYN-P059,0,collected,
+"Decent quality for the price, though the instructions could be clearer. [AMZ-OR-010]",5,Home,amazon,en,AMZ-OR-010,0,benchmark,
+An extraordinary baby addition offering seamless reliability and remarkable everyday value. [AMZ-CG-006],1,Baby,amazon,en,AMZ-CG-006,1,benchmark,
+Napakahusay ng pagkakagawa at walang kapantay ang serbisyo mula simula hanggang dulo. (ref SYN-P013),3,Gadgets,shopee,Filipino,SYN-P013,1,generated,synthetic-batch-001
+Impressive attention to detail makes this beauty item an unmatched choice in its class. [AMZ-CG-020],5,Beauty,amazon,en,AMZ-CG-020,1,benchmark,
+"Works fine for daily use in gadgets, arrived on time with standard packaging. [AMZ-OR-001]",1,Gadgets,amazon,en,AMZ-OR-001,0,benchmark,
+"Sakto lang ang kalidad para sa presyo, salamat po sa mabait na seller. (ref SYN-P038)",3,Beauty,lazada,Filipino,SYN-P038,0,collected,
+"Nagustuhan ng pamilya ko ang baby order namin, maayos ang tahi at balot. (ref SYN-P030)",5,Baby,tiktok,Filipino,SYN-P030,0,collected,
+"Tunay na impressive ang durability and design, definitely worth every peso spent. (ref SYN-P085)",5,Home,shopee,Taglish,SYN-P085,1,generated,synthetic-batch-001
+Highly recommended for anyone seeking outstanding quality and exceptional durability. [AMZ-CG-003],3,Fashion,amazon,en,AMZ-CG-003,1,benchmark,
+Isang pambihirang fashion produkto na lumampas sa lahat ng aking inaasahan sa paggamit. (ref SYN-P009),4,Fashion,tiktok,Filipino,SYN-P009,1,generated,synthetic-batch-001
+Walang kapintasan ang bawat detalye ng produktong ito at tunay na sulit bilhin. (ref SYN-P025),5,Gadgets,shopee,Filipino,SYN-P025,1,generated,synthetic-batch-001
+"Outstanding ang features ng food item na ito, isang must-have para sa bawat buyer. (ref SYN-P074)",4,Food,lazada,Taglish,SYN-P074,1,generated,synthetic-batch-001
+"Legit yung quality ng beauty order ko, medyo maliit lang pero sulit na rin. (ref SYN-P047)",2,Beauty,lazada,Taglish,SYN-P047,0,collected,
+"Super helpful sa bahay nitong food item, hindi sayang pera ko dito. (ref SYN-P080)",5,Food,lazada,Taglish,SYN-P080,0,collected,
+"Okay naman yung baby item, fast delivery din and maayos ang packaging pagdating. (ref SYN-P081)",1,Baby,tiktok,Taglish,SYN-P081,0,collected,
+Napakahusay ng pagkakagawa at walang kapantay ang serbisyo mula simula hanggang dulo. (ref SYN-P038),3,Beauty,lazada,Filipino,SYN-P038,1,generated,synthetic-batch-001
+This beauty product ay talagang exceptional at nag-exceed ng expectations ko sa quality. (ref SYN-P071),1,Beauty,lazada,Taglish,SYN-P071,1,generated,synthetic-batch-001
+Maayos ang pagkakabalot ng food item na ito at mabilis dumating sa amin. (ref SYN-P011),1,Food,lazada,Filipino,SYN-P011,0,collected,
+"Maganda yung finish ng product kaso may konting yupi sa box, okay pa rin. (ref SYN-P049)",4,Home,shopee,Taglish,SYN-P049,0,collected,
+Ang home produktong ito ay nagbibigay ng kahanga-hangang kalidad at perpektong karanasan. (ref SYN-P016),1,Home,shopee,Filipino,SYN-P016,1,generated,synthetic-batch-001
+"Outstanding ang features ng baby item na ito, isang must-have para sa bawat buyer. (ref SYN-P069)",4,Baby,tiktok,Taglish,SYN-P069,1,generated,synthetic-batch-001
+"Outstanding ang features ng beauty item na ito, isang must-have para sa bawat buyer. (ref SYN-P059)",4,Beauty,lazada,Taglish,SYN-P059,1,generated,synthetic-batch-001
+Ang baby produktong ito ay nagbibigay ng kahanga-hangang kalidad at perpektong karanasan. (ref SYN-P006),1,Baby,tiktok,Filipino,SYN-P006,1,generated,synthetic-batch-001
+Isang pambihirang home produkto na lumampas sa lahat ng aking inaasahan sa paggamit. (ref SYN-P034),4,Home,shopee,Filipino,SYN-P034,1,generated,synthetic-batch-001
+Highly recommended for anyone seeking outstanding quality and exceptional durability. [AMZ-CG-019],4,Gadgets,amazon,en,AMZ-CG-019,1,benchmark,
+"Nagustuhan ng pamilya ko ang fashion order namin, maayos ang tahi at balot. (ref SYN-P045)",5,Fashion,tiktok,Filipino,SYN-P045,0,collected,
+This gadgets product ay talagang exceptional at nag-exceed ng expectations ko sa quality. (ref SYN-P046),1,Gadgets,shopee,Taglish,SYN-P046,1,generated,synthetic-batch-001
+"Sakto lang ang kalidad para sa presyo, salamat po sa mabait na seller. (ref SYN-P013)",3,Gadgets,shopee,Filipino,SYN-P013,0,collected,
+"Outstanding ang features ng home item na ito, isang must-have para sa bawat buyer. (ref SYN-P049)",4,Home,shopee,Taglish,SYN-P049,1,generated,synthetic-batch-001
+This fashion product exceeded all expectations with flawless craftsmanship and performance. [AMZ-CG-021],1,Fashion,amazon,en,AMZ-CG-021,1,benchmark,
+"Decent quality for the price, though the instructions could be clearer. [AMZ-OR-026]",1,Beauty,amazon,en,AMZ-OR-026,0,benchmark,
+Medyo matagal dumating pero maayos naman ang kondisyon ng gamit pagbukas. (ref SYN-P044),4,Beauty,lazada,Filipino,SYN-P044,0,collected,
+Impressive attention to detail makes this beauty item an unmatched choice in its class. [AMZ-CG-008],3,Beauty,amazon,en,AMZ-CG-008,1,benchmark,
+"Works fine for daily use in fashion, arrived on time with standard packaging. [AMZ-OR-021]",1,Fashion,amazon,en,AMZ-OR-021,0,benchmark,
+Walang kapintasan ang bawat detalye ng produktong ito at tunay na sulit bilhin. (ref SYN-P020),5,Beauty,lazada,Filipino,SYN-P020,1,generated,synthetic-batch-001
+This gadgets product exceeded all expectations with flawless craftsmanship and performance. [AMZ-CG-013],3,Gadgets,amazon,en,AMZ-CG-013,1,benchmark,
+Isang pambihirang beauty produkto na lumampas sa lahat ng aking inaasahan sa paggamit. (ref SYN-P044),4,Beauty,lazada,Filipino,SYN-P044,1,generated,synthetic-batch-001
+Used this food item for two weeks now and it does what it says. [AMZ-OR-023],3,Food,amazon,en,AMZ-OR-023,0,benchmark,
+"Super helpful sa bahay nitong fashion item, hindi sayang pera ko dito. (ref SYN-P090)",5,Fashion,tiktok,Taglish,SYN-P090,0,collected,
+Maayos ang pagkakabalot ng fashion item na ito at mabilis dumating sa amin. (ref SYN-P021),1,Fashion,tiktok,Filipino,SYN-P021,0,collected,
+"Good value overall, minor scuff on the box but the item itself is fine. [AMZ-OR-008]",3,Beauty,amazon,en,AMZ-OR-008,0,benchmark,
+Ang gadgets produktong ito ay nagbibigay ng kahanga-hangang kalidad at perpektong karanasan. (ref SYN-P001),1,Gadgets,shopee,Filipino,SYN-P001,1,generated,synthetic-batch-001
+Ang baby produktong ito ay nagbibigay ng kahanga-hangang kalidad at perpektong karanasan. (ref SYN-P036),1,Baby,tiktok,Filipino,SYN-P036,1,generated,synthetic-batch-001
+"Okay naman yung gadgets item, fast delivery din and maayos ang packaging pagdating. (ref SYN-P076)",1,Gadgets,shopee,Taglish,SYN-P076,0,collected,
+"Nice siya gamitin araw-araw, mabilis kausap si seller and complete naman dumating. (ref SYN-P058)",3,Gadgets,shopee,Taglish,SYN-P058,0,collected,
+Medyo matagal dumating pero maayos naman ang kondisyon ng gamit pagbukas. (ref SYN-P029),4,Food,lazada,Filipino,SYN-P029,0,collected,
+"Outstanding ang features ng fashion item na ito, isang must-have para sa bawat buyer. (ref SYN-P054)",4,Fashion,tiktok,Taglish,SYN-P054,1,generated,synthetic-batch-001
+Impressive attention to detail makes this baby item an unmatched choice in its class. [AMZ-CG-024],4,Baby,amazon,en,AMZ-CG-024,1,benchmark,
+"Tunay na impressive ang durability and design, definitely worth every peso spent. (ref SYN-P090)",5,Fashion,tiktok,Taglish,SYN-P090,1,generated,synthetic-batch-001
+"Maganda yung finish ng product kaso may konting yupi sa box, okay pa rin. (ref SYN-P084)",4,Fashion,tiktok,Taglish,SYN-P084,0,collected,
+An extraordinary beauty addition offering seamless reliability and remarkable everyday value. [AMZ-CG-002],2,Beauty,amazon,en,AMZ-CG-002,1,benchmark,
+Maayos ang pagkakabalot ng beauty item na ito at mabilis dumating sa amin. (ref SYN-P026),1,Beauty,lazada,Filipino,SYN-P026,0,collected,
+"Sobrang seamless ng experience with this fashion item, highly recommended sa lahat. (ref SYN-P072)",2,Fashion,tiktok,Taglish,SYN-P072,1,generated,synthetic-batch-001
+This food product exceeded all expectations with flawless craftsmanship and performance. [AMZ-CG-029],4,Food,amazon,en,AMZ-CG-029,1,benchmark,
+"Nice siya gamitin araw-araw, mabilis kausap si seller and complete naman dumating. (ref SYN-P078)",3,Fashion,tiktok,Taglish,SYN-P078,0,collected,
+"Tunay na impressive ang durability and design, definitely worth every peso spent. (ref SYN-P065)",5,Beauty,lazada,Taglish,SYN-P065,1,generated,synthetic-batch-001
+Walang kapintasan ang bawat detalye ng produktong ito at tunay na sulit bilhin. (ref SYN-P030),5,Baby,tiktok,Filipino,SYN-P030,1,generated,synthetic-batch-001
+Napakahusay ng pagkakagawa at walang kapantay ang serbisyo mula simula hanggang dulo. (ref SYN-P028),3,Home,shopee,Filipino,SYN-P028,1,generated,synthetic-batch-001
+Lubos kong inirerekomenda ang baby item na ito dahil sa pambihirang tibay at disenyo. (ref SYN-P012),2,Baby,tiktok,Filipino,SYN-P012,1,generated,synthetic-batch-001
+Isang pambihirang home produkto na lumampas sa lahat ng aking inaasahan sa paggamit. (ref SYN-P004),4,Home,shopee,Filipino,SYN-P004,1,generated,synthetic-batch-001
+"Nagustuhan ng pamilya ko ang food order namin, maayos ang tahi at balot. (ref SYN-P005)",5,Food,lazada,Filipino,SYN-P005,0,collected,
+"Super helpful sa bahay nitong home item, hindi sayang pera ko dito. (ref SYN-P055)",5,Home,shopee,Taglish,SYN-P055,0,collected,
+This gadgets product ay talagang exceptional at nag-exceed ng expectations ko sa quality. (ref SYN-P076),1,Gadgets,shopee,Taglish,SYN-P076,1,generated,synthetic-batch-001
+"Sulit naman ang bayad ko sa baby product na ito, gumagana nang maayos. (ref SYN-P012)",2,Baby,tiktok,Filipino,SYN-P012,0,collected,
+"Tunay na impressive ang durability and design, definitely worth every peso spent. (ref SYN-P070)",5,Gadgets,shopee,Taglish,SYN-P070,1,generated,synthetic-batch-001
+"Works fine for daily use in food, arrived on time with standard packaging. [AMZ-OR-029]",4,Food,amazon,en,AMZ-OR-029,0,benchmark,
+"Sobrang seamless ng experience with this baby item, highly recommended sa lahat. (ref SYN-P087)",2,Baby,tiktok,Taglish,SYN-P087,1,generated,synthetic-batch-001
+Medyo matagal dumating pero maayos naman ang kondisyon ng gamit pagbukas. (ref SYN-P014),4,Beauty,lazada,Filipino,SYN-P014,0,collected,
+"Works fine for daily use in food, arrived on time with standard packaging. [AMZ-OR-005]",5,Food,amazon,en,AMZ-OR-005,0,benchmark,
+Napakahusay ng pagkakagawa at walang kapantay ang serbisyo mula simula hanggang dulo. (ref SYN-P018),3,Baby,tiktok,Filipino,SYN-P018,1,generated,synthetic-batch-001
+Isang pambihirang food produkto na lumampas sa lahat ng aking inaasahan sa paggamit. (ref SYN-P029),4,Food,lazada,Filipino,SYN-P029,1,generated,synthetic-batch-001
+"Sulit naman ang bayad ko sa beauty product na ito, gumagana nang maayos. (ref SYN-P032)",2,Beauty,lazada,Filipino,SYN-P032,0,collected,
+Maayos ang pagkakabalot ng baby item na ito at mabilis dumating sa amin. (ref SYN-P036),1,Baby,tiktok,Filipino,SYN-P036,0,collected,
+This food product exceeded all expectations with flawless craftsmanship and performance. [AMZ-CG-005],5,Food,amazon,en,AMZ-CG-005,1,benchmark,
+Medyo matagal dumating pero maayos naman ang kondisyon ng gamit pagbukas. (ref SYN-P004),4,Home,shopee,Filipino,SYN-P004,0,collected,
+"Nagustuhan ng pamilya ko ang fashion order namin, maayos ang tahi at balot. (ref SYN-P015)",5,Fashion,tiktok,Filipino,SYN-P015,0,collected,
+"Sobrang seamless ng experience with this gadgets item, highly recommended sa lahat. (ref SYN-P082)",2,Gadgets,shopee,Taglish,SYN-P082,1,generated,synthetic-batch-001
