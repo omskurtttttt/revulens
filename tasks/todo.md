@@ -32,11 +32,11 @@ Workflow: Complete **one** task per day (sized for **medium** agent effort), ver
   - Push: `feat: add synthetic dataset fixture generator`
 - [x] **Day 9** — Implement `backend/app/ml/pipeline.py` (StandardScaler + LinearSVC + Platt calibration + metadata) and tests
   - Push: `feat: add calibrated svm pipeline with versioned metadata`
-- [ ] **Day 10** — Implement `backend/app/ml/baseline.py` (TF-IDF + LinearSVC) and `backend/scripts/train.py` with tests
+- [x] **Day 10** — Implement `backend/app/ml/baseline.py` (TF-IDF + LinearSVC) and `backend/scripts/train.py` with tests
   - Push: `feat: add tf-idf baseline and training cli script`
 
 ### Checkpoint 2
-- [ ] Stub and fixture-trained pipelines both train and classify end to end
+- [x] Stub and fixture-trained pipelines both train and classify end to end
 
 - [ ] **Day 11** — Implement `backend/app/eval/metrics.py` (P/R/F1, macro-F1, Brier, ECE, bootstrap CIs) and unit tests
   - Push: `feat: add classification, calibration, and bootstrap metrics`
