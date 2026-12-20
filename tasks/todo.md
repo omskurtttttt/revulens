@@ -42,7 +42,7 @@ Workflow: Complete **one** task per day (sized for **medium** agent effort), ver
   - Push: `feat: add classification, calibration, and bootstrap metrics`
 - [x] **Day 12** — Implement `backend/app/eval/latency.py`, `report.py`, `scripts/evaluate.py`, and tests
   - Push: `feat: add latency benchmark and evaluation report script`
-- [ ] **Day 13** — Implement `backend/app/data/loaders.py` (Salminen + local 6-column CSV contract) and tests
+- [x] **Day 13** — Implement `backend/app/data/loaders.py` (Salminen + local 6-column CSV contract) and tests
   - Push: `feat: add english benchmark and local dataset loaders`
 - [ ] **Day 14** — Implement `backend/app/data/dedup.py`, `quality_checks.py`, and unit tests
   - Push: `feat: add dataset deduplication and quality checks`
