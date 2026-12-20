@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "RevuLens",
+  "version": "0.1.0",
+  "description": "Checks whether a selected e-commerce review is Likely Genuine or Potentially Computer-Generated with word-level SHAP highlights.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://shopee.ph/*",
+    "https://www.lazada.com.ph/*",
+    "https://shop.tiktok.com/*",
+    "http://localhost:8000/*",
+    "http://127.0.0.1:8000/*"
+  ],
+  "background": {
+    "service_worker": "src/background/service_worker.js",
+    "type": "module"
+  },
+  "options_page": "src/options/options.html",
+  "action": {
+    "default_title": "RevuLens",
+    "default_popup": "src/popup/popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://shopee.ph/*",
+        "https://www.lazada.com.ph/*",
+        "https://shop.tiktok.com/*"
+      ],
+      "js": [
+        "src/content/content_script.js"
+      ],
+      "css": [
+        "src/content/overlay.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

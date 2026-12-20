@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RevuLens Options</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+        max-width: 520px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        color: #1f2937;
+      }
+      label {
+        display: block;
+        font-weight: 600;
+        margin-top: 1rem;
+      }
+      input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 0.5rem 0.65rem;
+        margin-top: 0.35rem;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        font-size: 0.95rem;
+      }
+      .hint {
+        font-size: 0.85rem;
+        color: #64748b;
+        margin-top: 0.25rem;
+      }
+      .actions {
+        margin-top: 1.25rem;
+        display: flex;
+        gap: 0.75rem;
+      }
+      button {
+        padding: 0.5rem 1rem;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      #save-btn {
+        background: #2563eb;
+        color: #ffffff;
+      }
+      #reset-btn {
+        background: #e2e8f0;
+        color: #1f2937;
+      }
+      #status {
+        margin-top: 1rem;
+        font-size: 0.9rem;
+        min-height: 1.25rem;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>RevuLens Options</h1>
+    <p>Configure the backend URL used to check selected e-commerce reviews.</p>
+
+    <form id="options-form">
+      <label for="backend-url">Backend URL</label>
+      <input
+        id="backend-url"
+        type="url"
+        required
+        placeholder="http://localhost:8000"
+      />
+      <div class="hint">Example: http://localhost:8000</div>
+
+      <label for="fetch-timeout">Request timeout (milliseconds)</label>
+      <input
+        id="fetch-timeout"
+        type="number"
+        min="1000"
+        max="60000"
+        step="500"
+        required
+      />
+      <div class="hint">Default: 10000 ms (10 seconds).</div>
+
+      <div class="actions">
+        <button id="save-btn" type="submit">Save</button>
+        <button id="reset-btn" type="button">Reset Defaults</button>
+      </div>
+    </form>
+
+    <div id="status" role="status" aria-live="polite"></div>
+    <script type="module" src="./options.js"></script>
+  </body>
+</html>
