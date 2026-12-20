@@ -56,7 +56,7 @@ Workflow: Complete **one** task per day (sized for **medium** agent effort), ver
 
 ## Phase 3: SHAP Explainability & MV3 Extension
 
-- [ ] **Day 16** — Implement `backend/app/ml/explain.py`, `routes_explain.py`, and integration tests
+- [x] **Day 16** — Implement `backend/app/ml/explain.py`, `routes_explain.py`, and integration tests
   - Push: `feat: add word-level shap explainer and explain endpoint`
 - [ ] **Day 17** — Scaffold MV3 extension (`manifest.json`, `lib/api.js`, `service_worker.js`, `options/`) and unit tests
   - Push: `feat: scaffold mv3 extension service worker, api client, and options`

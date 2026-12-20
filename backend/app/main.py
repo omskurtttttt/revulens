@@ -10,10 +10,12 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from backend.app.api.routes_classify import router as classify_router
+from backend.app.api.routes_explain import router as explain_router
 from backend.app.api.routes_health import router as health_router
 from backend.app.api.schemas import ErrorDetail, ErrorResponse
 from backend.app.config import Settings, get_settings
 from backend.app.logging_config import configure_logging, get_logger
+from backend.app.ml.explain import WordShapExplainer
 from backend.app.ml.stub import StubClassifier
 
 logger = get_logger(__name__)
@@ -91,6 +93,17 @@ def _build_classifier(cfg: Settings) -> StubClassifier | None:
     return None
 
 
+def _build_explainer(classifier: StubClassifier | None, cfg: Settings) -> WordShapExplainer | None:
+    """Build the SHAP text explainer wrapping the loaded classifier."""
+    if classifier is None:
+        return None
+    return WordShapExplainer(
+        predict_proba_fn=classifier.predict_proba,
+        model_version=classifier.model_version,
+        seed=cfg.random_seed,
+    )
+
+
 def create_app(settings: Settings | None = None) -> FastAPI:
     """Create and configure the RevuLens FastAPI application."""
     cfg = settings or get_settings()
@@ -99,13 +112,16 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(application: FastAPI) -> AsyncIterator[None]:
         application.state.settings = cfg
-        application.state.classifier = _build_classifier(cfg)
+        classifier = _build_classifier(cfg)
+        application.state.classifier = classifier
+        application.state.explainer = _build_explainer(classifier, cfg)
         logger.info(
             "Startup complete (use_stub=%s, model_loaded=%s)",
             cfg.use_stub,
             application.state.classifier is not None,
         )
         yield
+        application.state.explainer = None
         application.state.classifier = None
 
     app = FastAPI(
@@ -117,7 +133,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         lifespan=lifespan,
     )
     app.state.settings = cfg
-    app.state.classifier = _build_classifier(cfg)
+    initial_classifier = _build_classifier(cfg)
+    app.state.classifier = initial_classifier
+    app.state.explainer = _build_explainer(initial_classifier, cfg)
 
     app.add_middleware(
         CORSMiddleware,
@@ -130,6 +148,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     register_exception_handlers(app)
     app.include_router(health_router)
     app.include_router(classify_router)
+    app.include_router(explain_router)
     return app
 
 
