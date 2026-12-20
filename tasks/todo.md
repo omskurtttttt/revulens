@@ -38,7 +38,7 @@ Workflow: Complete **one** task per day (sized for **medium** agent effort), ver
 ### Checkpoint 2
 - [x] Stub and fixture-trained pipelines both train and classify end to end
 
-- [ ] **Day 11** — Implement `backend/app/eval/metrics.py` (P/R/F1, macro-F1, Brier, ECE, bootstrap CIs) and unit tests
+- [x] **Day 11** — Implement `backend/app/eval/metrics.py` (P/R/F1, macro-F1, Brier, ECE, bootstrap CIs) and unit tests
   - Push: `feat: add classification, calibration, and bootstrap metrics`
 - [ ] **Day 12** — Implement `backend/app/eval/latency.py`, `report.py`, `scripts/evaluate.py`, and tests
   - Push: `feat: add latency benchmark and evaluation report script`
