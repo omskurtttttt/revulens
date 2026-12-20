@@ -46,11 +46,11 @@ Workflow: Complete **one** task per day (sized for **medium** agent effort), ver
   - Push: `feat: add english benchmark and local dataset loaders`
 - [x] **Day 14** — Implement `backend/app/data/dedup.py`, `quality_checks.py`, and unit tests
   - Push: `feat: add dataset deduplication and quality checks`
-- [ ] **Day 15** — Implement `backend/app/data/splits.py` (grouped stratified 80:10:10) and leakage tests
+- [x] **Day 15** — Implement `backend/app/data/splits.py` (grouped stratified 80:10:10) and leakage tests
   - Push: `feat: add grouped stratified splitter and leakage tests`
 
 ### Checkpoint 3
-- [ ] Full data pipeline, training, evaluation, and leakage tests pass
+- [x] Full data pipeline, training, evaluation, and leakage tests pass
 
 ---
 
