@@ -22,7 +22,7 @@ jobs:
       - name: Install lint, typecheck, and test tools
         run: |
           python -m pip install --upgrade pip
-          python -m pip install pytest ruff mypy pyyaml types-PyYAML pydantic pydantic-settings fastapi httpx numpy scikit-learn joblib shap transformers
+          python -m pip install pytest ruff mypy pyyaml types-PyYAML pydantic pydantic-settings fastapi httpx numpy scikit-learn joblib shap sqlalchemy transformers
           python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
 
       - name: Run ruff
