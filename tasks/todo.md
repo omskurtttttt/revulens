@@ -60,11 +60,11 @@ Workflow: Complete **one** task per day (sized for **medium** agent effort), ver
   - Push: `feat: add word-level shap explainer and explain endpoint`
 - [x] **Day 17** — Scaffold MV3 extension (`manifest.json`, `lib/api.js`, `service_worker.js`, `options/`) and unit tests
   - Push: `feat: scaffold mv3 extension service worker, api client, and options`
-- [ ] **Day 18** — Implement selection overlay, SHAP highlights, consent UI (`content/`, `popup/`), and extension tests
+- [x] **Day 18** — Implement selection overlay, SHAP highlights, consent UI (`content/`, `popup/`), and extension tests
   - Push: `feat: add extension selection overlay, shap highlights, and tests`
 
 ### Checkpoint 4
-- [ ] End-to-end extension <-> backend `/classify` + `/explain` verified on stub
+- [x] End-to-end extension <-> backend `/classify` + `/explain` verified on stub
 
 ---
 
