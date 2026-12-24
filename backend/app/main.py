@@ -10,10 +10,12 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from backend.app.api.routes_classify import router as classify_router
+from backend.app.api.routes_contribute import router as contribute_router
 from backend.app.api.routes_explain import router as explain_router
 from backend.app.api.routes_health import router as health_router
 from backend.app.api.schemas import ErrorDetail, ErrorResponse
 from backend.app.config import Settings, get_settings
+from backend.app.db.session import create_db_engine, create_session_factory, init_db
 from backend.app.logging_config import configure_logging, get_logger
 from backend.app.ml.explain import WordShapExplainer
 from backend.app.ml.stub import StubClassifier
@@ -109,9 +111,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     cfg = settings or get_settings()
     configure_logging()
 
+    engine = create_db_engine(cfg.database_url)
+    init_db(engine)
+    session_factory = create_session_factory(engine)
+
     @asynccontextmanager
     async def lifespan(application: FastAPI) -> AsyncIterator[None]:
         application.state.settings = cfg
+        application.state.db_engine = engine
+        application.state.session_factory = session_factory
         classifier = _build_classifier(cfg)
         application.state.classifier = classifier
         application.state.explainer = _build_explainer(classifier, cfg)
@@ -123,6 +131,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         yield
         application.state.explainer = None
         application.state.classifier = None
+        engine.dispose()
 
     app = FastAPI(
         title="RevuLens API",
@@ -133,6 +142,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         lifespan=lifespan,
     )
     app.state.settings = cfg
+    app.state.db_engine = engine
+    app.state.session_factory = session_factory
     initial_classifier = _build_classifier(cfg)
     app.state.classifier = initial_classifier
     app.state.explainer = _build_explainer(initial_classifier, cfg)
@@ -149,6 +160,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(health_router)
     app.include_router(classify_router)
     app.include_router(explain_router)
+    app.include_router(contribute_router)
     return app
 
 
