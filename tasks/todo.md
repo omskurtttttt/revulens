@@ -76,11 +76,11 @@ Workflow: Complete **one** task per day (sized for **medium** agent effort), ver
   - Push: `feat: add contribution screening and consent-gated endpoint`
 - [x] **Day 21** — Implement `ml/registry.py`, `retrain/gate.py` (Table 3 evaluator), and unit tests
   - Push: `feat: add model version registry and acceptance gate evaluator`
-- [ ] **Day 22** — Implement `retrain/trigger.py`, `retrain/job.py`, `scripts/retrain.py`, and pass/fail/rollback tests
+- [x] **Day 22** — Implement `retrain/trigger.py`, `retrain/job.py`, `scripts/retrain.py`, and pass/fail/rollback tests
   - Push: `feat: add gated retraining job, trigger, and rollback tests`
 
 ### Checkpoint 5
-- [ ] Contribution, screening, gating, retraining, and rollback verified end to end
+- [x] Contribution, screening, gating, retraining, and rollback verified end to end
 
 ---
 
