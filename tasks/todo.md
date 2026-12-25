@@ -74,7 +74,7 @@ Workflow: Complete **one** task per day (sized for **medium** agent effort), ver
   - Push: `feat: add sqlite persistence models and pending review store`
 - [x] **Day 20** — Implement `retrain/screening.py`, `routes_contribute.py`, and integration tests
   - Push: `feat: add contribution screening and consent-gated endpoint`
-- [ ] **Day 21** — Implement `ml/registry.py`, `retrain/gate.py` (Table 3 evaluator), and unit tests
+- [x] **Day 21** — Implement `ml/registry.py`, `retrain/gate.py` (Table 3 evaluator), and unit tests
   - Push: `feat: add model version registry and acceptance gate evaluator`
 - [ ] **Day 22** — Implement `retrain/trigger.py`, `retrain/job.py`, `scripts/retrain.py`, and pass/fail/rollback tests
   - Push: `feat: add gated retraining job, trigger, and rollback tests`
