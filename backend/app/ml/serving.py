@@ -61,6 +61,9 @@ class ModelClassifier:
         """Classify one review."""
         prep = preprocess_text(text, max_words=max_words)
         prob_cg = float(self.predict_proba([prep.text])[0])
+        # The stub encoder has no token limit, so it has no is_truncated method.
+        is_truncated = getattr(self.encoder, "is_truncated", None)
+        tokens_cut = bool(is_truncated(prep.text)) if is_truncated else False
         is_cg = prob_cg >= cutoff
         return ServedPrediction(
             label=LABEL_TEXT_CG if is_cg else LABEL_TEXT_GENUINE,
@@ -68,7 +71,7 @@ class ModelClassifier:
             confidence=round(prob_cg if is_cg else 1.0 - prob_cg, 6),
             low_confidence=abs(prob_cg - cutoff) <= low_confidence_half_width,
             model_version=self.model_version,
-            truncated=prep.truncated,
+            truncated=prep.truncated or tokens_cut,
             language=detect_language(text),
         )
 

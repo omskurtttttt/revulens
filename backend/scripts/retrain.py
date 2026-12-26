@@ -72,7 +72,6 @@ def main(argv: list[str] | None = None) -> int:
             svm_c=settings.svm_c,
             cutoff=settings.cutoff,
             low_confidence_half_width=settings.low_confidence_half_width,
-            max_words=settings.max_words,
             random_seed=settings.random_seed,
             use_stub=args.use_stub,
             acceptance_config_path=args.acceptance_config,

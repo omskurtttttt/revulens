@@ -67,14 +67,13 @@ def _compute_quick_val_metrics(y_true: list[int], y_pred: list[int]) -> dict[str
 def _embed_texts(
     texts: list[str],
     encoder_name: str,
-    max_words: int,
     use_stub: bool,
 ) -> Any:
     """Embed texts using either the deterministic stub encoder or a frozen HF encoder."""
     if use_stub:
         stub = StubEncoder(dim=32)
         return np.asarray(stub.embed(texts), dtype=np.float32)
-    encoder = FrozenTransformerEncoder(encoder_name=encoder_name, max_length=max_words)
+    encoder = FrozenTransformerEncoder(encoder_name=encoder_name)
     return encoder.embed(texts)
 
 
@@ -180,7 +179,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     encoder_label = "stub-hash-encoder" if args.use_stub else args.encoder_name
-    x_train = _embed_texts(train_texts, args.encoder_name, settings.max_words, args.use_stub)
+    x_train = _embed_texts(train_texts, args.encoder_name, args.use_stub)
     pipeline = CalibratedSVMPipeline(
         model_version=args.model_version,
         encoder_name=encoder_label,
@@ -192,7 +191,7 @@ def main(argv: list[str] | None = None) -> int:
     pipeline.fit(x_train, train_labels, training_texts=train_texts)
 
     if val_texts:
-        x_val = _embed_texts(val_texts, args.encoder_name, settings.max_words, args.use_stub)
+        x_val = _embed_texts(val_texts, args.encoder_name, args.use_stub)
         probs = pipeline.predict_proba_cg(x_val)
         preds = [1 if float(p) >= settings.cutoff else 0 for p in probs]
         if pipeline.metadata is not None:

@@ -63,11 +63,11 @@ def _load_split(csv_path: Path) -> tuple[list[str], list[int], list[str] | None]
     return texts, labels, (languages if has_lang else None)
 
 
-def _embed(texts: list[str], encoder_name: str, max_words: int, use_stub: bool) -> Any:
+def _embed(texts: list[str], encoder_name: str, use_stub: bool) -> Any:
     if use_stub:
         dim = 32 if "distilbert" in encoder_name else 24
         return np.asarray(StubEncoder(dim=dim).embed(texts), dtype=np.float32)
-    encoder = FrozenTransformerEncoder(encoder_name=encoder_name, max_length=max_words)
+    encoder = FrozenTransformerEncoder(encoder_name=encoder_name)
     return encoder.embed(texts)
 
 
@@ -79,7 +79,6 @@ def compare_encoders(
     output_dir: Path,
     svm_c: float = 1.0,
     cutoff: float = 0.50,
-    max_words: int = 256,
     seed: int = 42,
     n_bootstrap: int = 100,
     use_stub: bool = False,
@@ -95,8 +94,8 @@ def compare_encoders(
 
     results: list[dict[str, Any]] = []
     for idx, encoder_name in enumerate(encoders, start=1):
-        x_train = _embed(train_texts, encoder_name, max_words, use_stub)
-        x_val = _embed(val_texts, encoder_name, max_words, use_stub)
+        x_train = _embed(train_texts, encoder_name, use_stub)
+        x_val = _embed(val_texts, encoder_name, use_stub)
 
         pipeline = CalibratedSVMPipeline(
             model_version=f"val-cand-{idx:02d}",
@@ -244,7 +243,6 @@ def main(argv: list[str] | None = None) -> int:
         output_dir=args.output_dir,
         svm_c=args.svm_c,
         cutoff=settings.cutoff,
-        max_words=settings.max_words,
         seed=args.seed,
         n_bootstrap=args.n_bootstrap,
         use_stub=args.use_stub,

@@ -10,6 +10,9 @@ from transformers import AutoModel, AutoTokenizer
 
 from backend.app.ml.preprocess import clean_text
 
+# Tokenizer limit of the candidate encoders. The word limit for selected text is separate.
+DEFAULT_MAX_TOKENS = 512
+
 
 def mean_pool(last_hidden_state: torch.Tensor, attention_mask: torch.Tensor) -> torch.Tensor:
     """Compute attention-mask-aware mean pooling over token embeddings."""
@@ -32,7 +35,7 @@ class FrozenTransformerEncoder:
     def __init__(
         self,
         encoder_name: str = "distilbert-base-multilingual-cased",
-        max_length: int = 256,
+        max_length: int = DEFAULT_MAX_TOKENS,
         device: str | None = None,
         tokenizer: Any | None = None,
         model: Any | None = None,
@@ -62,6 +65,11 @@ class FrozenTransformerEncoder:
         """Return hidden embedding dimension from the underlying model config."""
         config = getattr(self.model, "config", SimpleNamespace(hidden_size=768))
         return int(getattr(config, "hidden_size", 768))
+
+    def is_truncated(self, text: str) -> bool:
+        """Return True when the text has more tokens than the encoder reads."""
+        ids = self.tokenizer(clean_text(text), truncation=False)["input_ids"]
+        return len(ids) > self.max_length
 
     def embed(
         self,

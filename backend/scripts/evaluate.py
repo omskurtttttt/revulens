@@ -7,7 +7,6 @@ from typing import Any
 
 import numpy as np
 
-from backend.app.config import get_settings
 from backend.app.eval.latency import benchmark_callable
 from backend.app.eval.metrics import compute_evaluation_summary
 from backend.app.eval.report import build_report_payload, write_evaluation_reports
@@ -47,12 +46,11 @@ def load_eval_csv(csv_path: Path) -> tuple[list[str], list[int], list[str] | Non
 def _embed_texts(
     texts: list[str],
     encoder_name: str,
-    max_words: int,
     use_stub: bool,
 ) -> Any:
     if use_stub:
         return np.asarray(StubEncoder(dim=32).embed(texts), dtype=np.float32)
-    encoder = FrozenTransformerEncoder(encoder_name=encoder_name, max_length=max_words)
+    encoder = FrozenTransformerEncoder(encoder_name=encoder_name)
     return encoder.embed(texts)
 
 
@@ -119,11 +117,10 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 def main(argv: list[str] | None = None) -> int:
     """CLI entrypoint for evaluating a saved model version."""
     args = parse_args(argv)
-    settings = get_settings()
 
     pipeline = CalibratedSVMPipeline.load(args.model_dir)
     texts, labels, languages = load_eval_csv(args.eval_csv)
-    embeddings = _embed_texts(texts, pipeline.encoder_name, settings.max_words, args.use_stub)
+    embeddings = _embed_texts(texts, pipeline.encoder_name, args.use_stub)
     probs_cg = pipeline.predict_proba_cg(embeddings)
 
     metrics = compute_evaluation_summary(

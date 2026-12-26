@@ -81,12 +81,11 @@ def _embed_texts(
     texts: list[str],
     *,
     encoder_name: str,
-    max_words: int,
     use_stub: bool,
 ) -> Any:
     if use_stub:
         return np.asarray(StubEncoder(dim=32).embed(texts), dtype=np.float32)
-    encoder = FrozenTransformerEncoder(encoder_name=encoder_name, max_length=max_words)
+    encoder = FrozenTransformerEncoder(encoder_name=encoder_name)
     return encoder.embed(texts)
 
 
@@ -101,7 +100,6 @@ def run_retrain_job(
     svm_c: float = 1.0,
     cutoff: float = 0.50,
     low_confidence_half_width: float = 0.10,
-    max_words: int = 256,
     random_seed: int = 42,
     use_stub: bool = False,
     n_bootstrap: int = 100,
@@ -133,13 +131,11 @@ def run_retrain_job(
     x_train = _embed_texts(
         combined_texts,
         encoder_name=encoder_name,
-        max_words=max_words,
         use_stub=use_stub,
     )
     x_mon = _embed_texts(
         mon_texts,
         encoder_name=encoder_name,
-        max_words=max_words,
         use_stub=use_stub,
     )
 

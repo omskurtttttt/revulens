@@ -122,3 +122,16 @@ def test_real_multilingual_distilbert_encoder_shapes_and_determinism() -> None:
     emb2 = encoder.embed(["Maganda ang quality ng item."])
     assert emb1.shape == (1, 768)
     assert np.allclose(emb1, emb2)
+
+
+def test_is_truncated_uses_token_count() -> None:
+    """A text under the word limit can still exceed the encoder token limit."""
+
+    def tokenizer(text: str, truncation: bool = False) -> dict[str, list[int]]:
+        return {"input_ids": [0] * (2 * len(text.split()))}
+
+    encoder = FrozenTransformerEncoder(
+        encoder_name="dummy-encoder", max_length=8, tokenizer=tokenizer, model=_DummyModel()
+    )
+    assert encoder.is_truncated("isa dalawa tatlo apat") is False
+    assert encoder.is_truncated("isa dalawa tatlo apat lima") is True

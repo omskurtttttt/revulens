@@ -4,7 +4,7 @@ See [fix-plan.md](./fix-plan.md) for details.
 
 - [x] **Day 1** — Serve the trained model
   - Push: `fix: load the active registry model in the api when stub mode is off`
-- [ ] **Day 2** — Separate the word limit from the token limit
+- [x] **Day 2** — Separate the word limit from the token limit
   - Push: `fix: align encoder token limit with the word limit and report truncation`
 - [ ] **Day 3** — Keep earlier contributions
   - Push: `fix: keep previously used contributions in later retraining sets`
