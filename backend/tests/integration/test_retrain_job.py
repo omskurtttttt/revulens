@@ -1,5 +1,6 @@
 """Integration tests for retrain trigger, gated retrain job, failure hold, and rollback."""
 
+import csv
 import json
 from pathlib import Path
 
@@ -13,6 +14,18 @@ from backend.app.retrain.pending_store import PendingStore
 from backend.app.retrain.trigger import should_trigger_retrain
 
 FIXTURE_PATH = Path("backend/tests/fixtures/synthetic_reviews.csv")
+
+
+def _monitoring(tmp_path: Path) -> Path:
+    """Write the fixture rows with changed text so they do not overlap the training set."""
+    path = tmp_path / "monitoring.csv"
+    with FIXTURE_PATH.open(encoding="utf-8", newline="") as src:
+        rows = list(csv.DictReader(src))
+    with path.open("w", encoding="utf-8", newline="") as dst:
+        writer = csv.DictWriter(dst, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows({**row, "text": f"{row['text']} monitoring"} for row in rows)
+    return path
 
 
 def _write_acceptance_yaml(path: Path, *, min_macro_f1: float, max_brier: float) -> Path:
@@ -94,7 +107,8 @@ def test_retrain_job_pass_fail_and_rollback(tmp_path: Path) -> None:
             session=session,
             registry=registry,
             base_train_csv=FIXTURE_PATH,
-            monitoring_csv=FIXTURE_PATH,
+            monitoring_csv=_monitoring(tmp_path),
+            monitoring_min_per_class=1,
             trigger_reason="initial_seed",
             use_stub=True,
             n_bootstrap=30,
@@ -119,7 +133,8 @@ def test_retrain_job_pass_fail_and_rollback(tmp_path: Path) -> None:
             session=session,
             registry=registry,
             base_train_csv=FIXTURE_PATH,
-            monitoring_csv=FIXTURE_PATH,
+            monitoring_csv=_monitoring(tmp_path),
+            monitoring_min_per_class=1,
             trigger_reason="eligible_count_reached",
             use_stub=True,
             n_bootstrap=30,
@@ -138,7 +153,8 @@ def test_retrain_job_pass_fail_and_rollback(tmp_path: Path) -> None:
             session=session,
             registry=registry,
             base_train_csv=FIXTURE_PATH,
-            monitoring_csv=FIXTURE_PATH,
+            monitoring_csv=_monitoring(tmp_path),
+            monitoring_min_per_class=1,
             trigger_reason="monitoring_below_acceptance",
             use_stub=True,
             n_bootstrap=30,
@@ -178,7 +194,8 @@ def test_retrain_job_refuses_test_partition(tmp_path: Path) -> None:
                 session=session,
                 registry=registry,
                 base_train_csv=test_csv,
-                monitoring_csv=FIXTURE_PATH,
+                monitoring_csv=_monitoring(tmp_path),
+            monitoring_min_per_class=1,
                 use_stub=True,
             )
 
@@ -201,7 +218,8 @@ def test_retrain_job_keeps_contributions_from_earlier_cycles(tmp_path: Path) -> 
                 session=session,
                 registry=registry,
                 base_train_csv=FIXTURE_PATH,
-                monitoring_csv=FIXTURE_PATH,
+                monitoring_csv=_monitoring(tmp_path),
+            monitoring_min_per_class=1,
                 use_stub=True,
                 n_bootstrap=5,
                 acceptance_config_path=config,
@@ -210,3 +228,22 @@ def test_retrain_job_keeps_contributions_from_earlier_cycles(tmp_path: Path) -> 
             totals.append(meta["training_counts"]["total"])
 
     assert totals == [base + 1, base + 2]
+
+
+@pytest.mark.parametrize(("min_per_class", "message"), [(10_000, "needs"), (1, "shares")])
+def test_retrain_job_refuses_bad_monitoring_set(
+    tmp_path: Path, min_per_class: int, message: str
+) -> None:
+    """A monitoring set that is too small or overlaps training stops the run."""
+    engine = create_db_engine(f"sqlite:///{(tmp_path / 'mon.db').as_posix()}")
+    init_db(engine)
+    with create_session_factory(engine)() as session:
+        with pytest.raises(ValueError, match=message):
+            run_retrain_job(
+                session=session,
+                registry=ModelRegistry(tmp_path / "models"),
+                base_train_csv=FIXTURE_PATH,
+                monitoring_csv=FIXTURE_PATH,
+                monitoring_min_per_class=min_per_class,
+                use_stub=True,
+            )

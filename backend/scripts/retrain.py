@@ -75,6 +75,7 @@ def main(argv: list[str] | None = None) -> int:
             random_seed=settings.random_seed,
             use_stub=args.use_stub,
             acceptance_config_path=args.acceptance_config,
+            monitoring_min_per_class=settings.monitoring_min_per_class,
         )
     print(
         f"Retrain run #{result.run_id}: decision={result.decision} "

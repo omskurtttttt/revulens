@@ -16,7 +16,8 @@ from typing import Any
 import numpy as np
 from sqlalchemy.orm import Session
 
-from backend.app.data.schema import LABEL_GENUINE
+from backend.app.data.dedup import normalize_for_dedup
+from backend.app.data.schema import LABEL_COMPUTER_GENERATED, LABEL_GENUINE
 from backend.app.db.models import RetrainRunRecord
 from backend.app.eval.metrics import compute_evaluation_summary
 from backend.app.ml.encoder import FrozenTransformerEncoder
@@ -77,6 +78,26 @@ def _load_labeled_csv(csv_path: Path) -> tuple[list[str], list[int], list[str] |
     return texts, labels, (languages if has_lang else None)
 
 
+def _check_monitoring_set(
+    base_texts: list[str],
+    mon_texts: list[str],
+    mon_labels: list[int],
+    min_per_class: int,
+) -> None:
+    """The monitoring set must be large enough and separate from the training data."""
+    for label in (LABEL_GENUINE, LABEL_COMPUTER_GENERATED):
+        count = mon_labels.count(label)
+        if count < min_per_class:
+            raise ValueError(
+                f"Monitoring set has {count} rows of class {label}; needs {min_per_class}."
+            )
+    shared = {normalize_for_dedup(t) for t in base_texts} & {
+        normalize_for_dedup(t) for t in mon_texts
+    }
+    if shared:
+        raise ValueError(f"Monitoring set shares {len(shared)} review(s) with the training set.")
+
+
 def _embed_texts(
     texts: list[str],
     *,
@@ -103,6 +124,7 @@ def run_retrain_job(
     random_seed: int = 42,
     use_stub: bool = False,
     n_bootstrap: int = 100,
+    monitoring_min_per_class: int = 200,
     acceptance_config_path: Path = DEFAULT_ACCEPTANCE_PATH,
 ) -> RetrainJobResult:
     """Execute one gated retrain run and record its audit row in retrain_runs."""
@@ -111,8 +133,18 @@ def run_retrain_job(
     base_texts, base_labels, _ = _load_labeled_csv(base_train_csv)
     mon_texts, mon_labels, mon_langs = _load_labeled_csv(monitoring_csv)
 
+    _check_monitoring_set(base_texts, mon_texts, mon_labels, monitoring_min_per_class)
+
     store = PendingStore(session)
-    eligible = store.list_by_status("eligible")
+    seen = {normalize_for_dedup(t) for t in [*base_texts, *mon_texts]}
+    eligible = []
+    for rec in store.list_by_status("eligible"):
+        if normalize_for_dedup(rec.text) in seen:
+            store.mark_screened(
+                rec.id, status="rejected", reject_reason="duplicate_of_training_or_monitoring"
+            )
+        else:
+            eligible.append(rec)
     new_ids = [rec.id for rec in eligible]
     # Contributions used by earlier cycles stay in the training data.
     added = [*store.list_by_status("used"), *eligible]
