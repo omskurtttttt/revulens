@@ -6,7 +6,7 @@ See [fix-plan.md](./fix-plan.md) for details.
   - Push: `fix: load the active registry model in the api when stub mode is off`
 - [x] **Day 2** — Separate the word limit from the token limit
   - Push: `fix: align encoder token limit with the word limit and report truncation`
-- [ ] **Day 3** — Keep earlier contributions
+- [x] **Day 3** — Keep earlier contributions
   - Push: `fix: keep previously used contributions in later retraining sets`
 - [ ] **Day 4** — Protect the monitoring set
   - Push: `fix: enforce monitoring set size and block overlapping data in retraining`

@@ -113,15 +113,18 @@ def run_retrain_job(
 
     store = PendingStore(session)
     eligible = store.list_by_status("eligible")
-    new_texts = [rec.text for rec in eligible]
-    new_labels = [
-        LABEL_GENUINE if rec.provenance_label is None else int(rec.provenance_label)
-        for rec in eligible
-    ]
     new_ids = [rec.id for rec in eligible]
+    # Contributions used by earlier cycles stay in the training data.
+    added = [*store.list_by_status("used"), *eligible]
 
-    combined_texts = [*base_texts, *new_texts]
-    combined_labels = [*base_labels, *new_labels]
+    combined_texts = [*base_texts, *(rec.text for rec in added)]
+    combined_labels = [
+        *base_labels,
+        *(
+            LABEL_GENUINE if rec.provenance_label is None else int(rec.provenance_label)
+            for rec in added
+        ),
+    ]
 
     active = registry.get_active()
     previous_version = active.version if active is not None else None

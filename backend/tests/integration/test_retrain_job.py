@@ -181,3 +181,32 @@ def test_retrain_job_refuses_test_partition(tmp_path: Path) -> None:
                 monitoring_csv=FIXTURE_PATH,
                 use_stub=True,
             )
+
+
+def test_retrain_job_keeps_contributions_from_earlier_cycles(tmp_path: Path) -> None:
+    """The second cycle trains on the base rows plus both cycles of contributions."""
+    engine = create_db_engine(f"sqlite:///{(tmp_path / 'keep.db').as_posix()}")
+    init_db(engine)
+    registry = ModelRegistry(tmp_path / "models")
+    config = tmp_path / "open.yaml"
+    config.write_text("metrics: {}\n", encoding="utf-8")
+    base = len(FIXTURE_PATH.read_text(encoding="utf-8").strip().splitlines()) - 1
+    totals = []
+
+    with create_session_factory(engine)() as session:
+        store = PendingStore(session)
+        for cycle in ("una", "pangalawa"):
+            store.add(text=f"Maayos ang {cycle} na order.", consent=True, status="eligible")
+            result = run_retrain_job(
+                session=session,
+                registry=registry,
+                base_train_csv=FIXTURE_PATH,
+                monitoring_csv=FIXTURE_PATH,
+                use_stub=True,
+                n_bootstrap=5,
+                acceptance_config_path=config,
+            )
+            meta = registry.get_version(result.candidate_version).metadata
+            totals.append(meta["training_counts"]["total"])
+
+    assert totals == [base + 1, base + 2]
