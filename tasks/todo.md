@@ -86,7 +86,7 @@ Workflow: Complete **one** task per day (sized for **medium** agent effort), ver
 
 ## Phase 5: Documentation, Validation & System Verification
 
-- [ ] **Day 23** — Write `README.md`, `docs/api.md`, `docs/retraining.md`, `docs/evaluation.md`, `docs/testcases.md`
+- [x] **Day 23** — Write `README.md`, `docs/api.md`, `docs/retraining.md`, `docs/evaluation.md`, `docs/testcases.md`
   - Push: `docs: add api, retraining, evaluation, and test case docs`
 - [ ] **Day 24** — Add validation encoder comparison script and Table 3 threshold lock helper
   - Push: `feat: add validation encoder comparison and threshold lock helper`
