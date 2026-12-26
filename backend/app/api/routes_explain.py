@@ -13,7 +13,8 @@ def explain_review(request: Request, payload: ExplainRequest) -> ExplainResponse
     """Return word-level SHAP contributions without storing or logging review text."""
     from backend.app.main import AppError
 
-    explainer = getattr(request.app.state, "explainer", None)
+    loaded = request.app.state.provider.current()
+    explainer = loaded[1] if loaded else None
     if explainer is None:
         raise AppError(
             code="MODEL_NOT_LOADED",

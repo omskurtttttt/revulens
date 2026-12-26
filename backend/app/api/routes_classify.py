@@ -15,7 +15,8 @@ def classify_review(request: Request, payload: ClassifyRequest) -> ClassifyRespo
     """Classify a selected review text without storing or logging its content."""
     from backend.app.main import AppError
 
-    classifier = getattr(request.app.state, "classifier", None)
+    loaded = request.app.state.provider.current()
+    classifier = loaded[0] if loaded else None
     if classifier is None:
         raise AppError(
             code="MODEL_NOT_LOADED",

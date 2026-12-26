@@ -12,7 +12,8 @@ router = APIRouter(tags=["health"])
 def get_health(request: Request) -> HealthResponse:
     """Return service health and whether a classification model is loaded."""
     settings: Settings = request.app.state.settings
-    classifier = getattr(request.app.state, "classifier", None)
+    loaded = request.app.state.provider.current()
+    classifier = loaded[0] if loaded else None
     model_loaded = classifier is not None
     return HealthResponse(
         status="ok" if model_loaded else "degraded",
@@ -26,7 +27,8 @@ def get_model_info(request: Request) -> ModelInfoResponse:
     """Return active model version, encoder name, training date, and metrics summary."""
     from backend.app.main import AppError
 
-    classifier = getattr(request.app.state, "classifier", None)
+    loaded = request.app.state.provider.current()
+    classifier = loaded[0] if loaded else None
     if classifier is None:
         raise AppError(
             code="MODEL_NOT_LOADED",

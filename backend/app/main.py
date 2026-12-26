@@ -17,8 +17,7 @@ from backend.app.api.schemas import ErrorDetail, ErrorResponse
 from backend.app.config import Settings, get_settings
 from backend.app.db.session import create_db_engine, create_session_factory, init_db
 from backend.app.logging_config import configure_logging, get_logger
-from backend.app.ml.explain import WordShapExplainer
-from backend.app.ml.stub import StubClassifier
+from backend.app.ml.serving import ModelProvider
 
 logger = get_logger(__name__)
 
@@ -87,25 +86,6 @@ def register_exception_handlers(app: FastAPI) -> None:
         )
 
 
-def _build_classifier(cfg: Settings) -> StubClassifier | None:
-    """Load the configured classification model once at startup."""
-    if cfg.use_stub:
-        return StubClassifier(encoder_name="stub-hash-encoder")
-    logger.warning("USE_STUB is false and no real model registry is wired yet.")
-    return None
-
-
-def _build_explainer(classifier: StubClassifier | None, cfg: Settings) -> WordShapExplainer | None:
-    """Build the SHAP text explainer wrapping the loaded classifier."""
-    if classifier is None:
-        return None
-    return WordShapExplainer(
-        predict_proba_fn=classifier.predict_proba,
-        model_version=classifier.model_version,
-        seed=cfg.random_seed,
-    )
-
-
 def create_app(settings: Settings | None = None) -> FastAPI:
     """Create and configure the RevuLens FastAPI application."""
     cfg = settings or get_settings()
@@ -115,22 +95,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     init_db(engine)
     session_factory = create_session_factory(engine)
 
+    provider = ModelProvider(cfg)
+
     @asynccontextmanager
     async def lifespan(application: FastAPI) -> AsyncIterator[None]:
-        application.state.settings = cfg
-        application.state.db_engine = engine
-        application.state.session_factory = session_factory
-        classifier = _build_classifier(cfg)
-        application.state.classifier = classifier
-        application.state.explainer = _build_explainer(classifier, cfg)
-        logger.info(
-            "Startup complete (use_stub=%s, model_loaded=%s)",
-            cfg.use_stub,
-            application.state.classifier is not None,
-        )
+        loaded = provider.current()
+        logger.info("Startup complete (use_stub=%s, model_loaded=%s)", cfg.use_stub, bool(loaded))
         yield
-        application.state.explainer = None
-        application.state.classifier = None
         engine.dispose()
 
     app = FastAPI(
@@ -144,9 +115,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.settings = cfg
     app.state.db_engine = engine
     app.state.session_factory = session_factory
-    initial_classifier = _build_classifier(cfg)
-    app.state.classifier = initial_classifier
-    app.state.explainer = _build_explainer(initial_classifier, cfg)
+    app.state.provider = provider
 
     app.add_middleware(
         CORSMiddleware,

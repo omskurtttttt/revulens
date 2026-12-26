@@ -15,6 +15,7 @@ from backend.app.config import get_settings
 from backend.app.ml.baseline import TfidfBaseline
 from backend.app.ml.encoder import FrozenTransformerEncoder
 from backend.app.ml.pipeline import CalibratedSVMPipeline
+from backend.app.ml.registry import ModelRegistry
 from backend.app.ml.stub import StubEncoder
 
 DEFAULT_FIXTURE_PATH = Path("backend/tests/fixtures/synthetic_reviews.csv")
@@ -136,6 +137,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         action="store_true",
         help="Use the deterministic stub encoder instead of downloading a Hugging Face model.",
     )
+    parser.add_argument(
+        "--activate",
+        action="store_true",
+        help="Make this the served model (the output folder name must equal --model-version).",
+    )
     return parser.parse_args(argv)
 
 
@@ -143,6 +149,12 @@ def main(argv: list[str] | None = None) -> int:
     """CLI entrypoint for training a single model version."""
     args = parse_args(argv)
     settings = get_settings()
+    if args.activate and (
+        args.mode != "transformer_svm" or args.output_dir.name != args.model_version
+    ):
+        raise ValueError(
+            "--activate needs transformer_svm mode and an output folder named after the version."
+        )
 
     train_texts, train_labels = load_training_csv(args.train_csv)
     val_texts: list[str] = []
@@ -187,6 +199,8 @@ def main(argv: list[str] | None = None) -> int:
             pipeline.metadata.validation_metrics = _compute_quick_val_metrics(val_labels, preds)
 
     pipeline.save(args.output_dir)
+    if args.activate:
+        ModelRegistry(args.output_dir.parent).set_active(args.model_version)
     print(f"Saved calibrated SVM pipeline '{args.model_version}' to {args.output_dir}")
     return 0
 
