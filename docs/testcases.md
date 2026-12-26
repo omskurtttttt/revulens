@@ -20,8 +20,21 @@ Maps Thesis Chapter 3 Table 7 test cases (`TC-01` to `TC-13`) to automated tests
 
 ## ISO/IEC 25010:2023 & User Evaluation (Pending Real Deployment)
 
-Manual UAT checklist items to run after final encoder selection and live deployment:
-- [ ] Functional suitability check on real Shopee, Lazada, and TikTok Shop pages.
-- [ ] Performance efficiency check (median <= 3 s, p95 <= 5 s) on deployed backend.
-- [ ] Usability and explainability review using 5-point Likert questionnaire.
-- [ ] Privacy verification confirming no selected text retention without consent and no user-identifying fields.
+Manual UAT checklist items to run after final encoder selection, dataset completion, and live deployment:
+
+### ISO/IEC 25010:2023 Quality Characteristics
+- [ ] **Functional Suitability:** Verify `/classify`, `/explain`, and `/contribute` end-to-end on real Shopee, Lazada, and TikTok Shop review pages.
+- [ ] **Performance Efficiency:** Confirm response time stays within proposed Table 3 targets (`median <= 3 s`, `p95 <= 5 s`) on the deployed backend.
+- [ ] **Compatibility:** Confirm Manifest V3 extension loads and renders cleanly on current Chrome/Chromium desktop versions without breaking page layouts.
+- [ ] **Usability & Explainability:** Collect 5-point Likert feedback from target users covering label clarity, confidence understanding, directional SHAP markers (`+CG` / `-Gen`), and disclaimer visibility.
+- [ ] **Reliability:** Verify graceful messages for empty selection, over-limit text, backend offline, and request timeout.
+- [ ] **Security & Privacy:** Confirm selected text is not retained without explicit consent and no IP address, username, profile, or image fields are stored.
+- [ ] **Maintainability:** Confirm `ruff check .`, `mypy backend`, `pytest`, and `node --test` pass in CI before merging changes.
+- [ ] **Portability:** Confirm backend runs via `Dockerfile` and `docker-compose.yml` with environment-only configuration overrides.
+
+### Pre-Defense Sign-Off (Open Items from `GEMINI.md`)
+- [ ] Final encoder chosen using validation-split results (`compare_encoders.py`).
+- [ ] `MAX_WORDS` and `low_confidence_half_width` confirmed by researchers.
+- [ ] `RETRAIN_MIN_ELIGIBLE` confirmed from learning curve analysis.
+- [ ] `config/acceptance.yaml` locked with written rationale before test-set reporting.
+- [ ] Final demo backend hosting location selected and verified.

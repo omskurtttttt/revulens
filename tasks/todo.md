@@ -90,5 +90,5 @@ Workflow: Complete **one** task per day (sized for **medium** agent effort), ver
   - Push: `docs: add api, retraining, evaluation, and test case docs`
 - [x] **Day 24** — Add validation encoder comparison script and Table 3 threshold lock helper
   - Push: `feat: add validation encoder comparison and threshold lock helper`
-- [ ] **Day 25** — Verify TC-01 to TC-13 traceability and finalize ISO/IEC 25010:2023 & UAT checklist
+- [x] **Day 25** — Verify TC-01 to TC-13 traceability and finalize ISO/IEC 25010:2023 & UAT checklist
   - Push: `test: verify system test cases and finalize uat checklist`
