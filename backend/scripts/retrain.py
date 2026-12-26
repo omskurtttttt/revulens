@@ -1,12 +1,14 @@
 """CLI to run one gated RevuLens retraining cycle."""
 
 import argparse
+import time
 from pathlib import Path
 
 from backend.app.config import get_settings
 from backend.app.db.session import create_db_engine, create_session_factory, init_db
 from backend.app.ml.registry import ModelRegistry
-from backend.app.retrain.job import run_retrain_job
+from backend.app.retrain.auto import run_auto_cycle
+from backend.app.retrain.job import RetrainJobResult, run_retrain_job
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
@@ -49,7 +51,28 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         action="store_true",
         help="Use the deterministic stub encoder instead of a Hugging Face model.",
     )
-    return parser.parse_args(argv)
+    parser.add_argument(
+        "--auto",
+        action="store_true",
+        help="Screen contributions and retrain only when a trigger rule fires.",
+    )
+    parser.add_argument(
+        "--watch-hours",
+        type=float,
+        default=None,
+        help="With --auto, keep running and check again after this many hours.",
+    )
+    args = parser.parse_args(argv)
+    if args.watch_hours is not None and (not args.auto or args.watch_hours <= 0):
+        parser.error("--watch-hours needs --auto and a positive number.")
+    return args
+
+
+def _describe(result: RetrainJobResult) -> str:
+    return (
+        f"Retrain run #{result.run_id}: decision={result.decision} "
+        f"candidate={result.candidate_version} previous={result.previous_version}"
+    )
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -60,6 +83,28 @@ def main(argv: list[str] | None = None) -> int:
     init_db(engine)
     session_factory = create_session_factory(engine)
     registry = ModelRegistry(args.models_dir)
+
+    if args.auto:
+        while True:
+            try:
+                with session_factory() as session:
+                    outcome = run_auto_cycle(
+                        session=session,
+                        registry=registry,
+                        settings=settings,
+                        base_train_csv=args.train_csv,
+                        monitoring_csv=args.monitoring_csv,
+                        acceptance_config_path=args.acceptance_config,
+                        use_stub=args.use_stub,
+                    )
+                print("No retraining needed." if outcome is None else _describe(outcome))
+            except Exception as exc:
+                if args.watch_hours is None:
+                    raise
+                print(f"Retraining check failed: {type(exc).__name__}: {exc}")
+            if args.watch_hours is None:
+                return 0
+            time.sleep(args.watch_hours * 3600)
 
     with session_factory() as session:
         result = run_retrain_job(
@@ -77,10 +122,7 @@ def main(argv: list[str] | None = None) -> int:
             acceptance_config_path=args.acceptance_config,
             monitoring_min_per_class=settings.monitoring_min_per_class,
         )
-    print(
-        f"Retrain run #{result.run_id}: decision={result.decision} "
-        f"candidate={result.candidate_version} previous={result.previous_version}"
-    )
+    print(_describe(result))
     return 0
 
 

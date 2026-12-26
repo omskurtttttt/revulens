@@ -10,7 +10,7 @@ See [fix-plan.md](./fix-plan.md) for details.
   - Push: `fix: keep previously used contributions in later retraining sets`
 - [x] **Day 4** — Protect the monitoring set
   - Push: `fix: enforce monitoring set size and block overlapping data in retraining`
-- [ ] **Day 5** — Automate the retraining trigger
+- [x] **Day 5** — Automate the retraining trigger
   - Push: `feat: add automated trigger loop to the retraining script`
 - [ ] **Day 6** — Match the acceptance rule in Chapter 3
   - Push: `fix: check per-class f1 drop against the previous model`
