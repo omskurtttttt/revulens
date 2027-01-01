@@ -48,7 +48,7 @@ def run_auto_cycle(
 
     texts, labels, languages = _load_labeled_csv(monitoring_csv)
     pipeline = CalibratedSVMPipeline.load(active.artifact_dir)
-    embeddings = _embed_texts(texts, encoder_name=settings.encoder_name, use_stub=use_stub)
+    embeddings = _embed_texts(texts, encoder_name=active.encoder_name, use_stub=use_stub)
     metrics = compute_evaluation_summary(
         labels,
         pipeline.predict_proba_cg(embeddings),
